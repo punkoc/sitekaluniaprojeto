@@ -1,41 +1,164 @@
-/* FotosPage — galeria de fotos do coletivo. */
+/* FotosPage — galeria de fotos do coletivo (grid + lightbox). */
 
 .fotos-container {
   padding-block: var(--space-8) var(--space-9);
   text-align: center;
 }
 
-/* Item do carrossel */
-.foto-item {
-  background-color: var(--color-surface);
+/* ---------- Grid responsivo ---------- */
+.fotos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+
+.foto-thumb {
+  position: relative;
+  padding: 0;
   border: 1px solid var(--color-hairline);
-  padding: var(--space-3);
   border-radius: var(--radius-md);
+  background-color: var(--color-surface);
   box-shadow: var(--shadow-sm);
-  margin: auto;
-  max-width: 90%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  overflow: hidden;
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
-/* Imagem */
-.foto-item img {
+.foto-thumb:hover,
+.foto-thumb:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.foto-thumb img {
   width: 100%;
-  height: auto;
-  border-radius: var(--radius-sm);
-  object-fit: contain;
-  max-height: 80vh;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-/* Responsivo */
+.foto-numero {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: 0.125rem 0.5rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--color-cream);
+  background-color: rgba(90, 30, 43, 0.8);
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background-color: rgba(24, 10, 14, 0.88);
+  backdrop-filter: blur(2px);
+}
+
+.lightbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(1100px, 95vw);
+  max-height: 92vh;
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox-legenda {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--color-cream);
+  letter-spacing: var(--tracking-wide);
+}
+
+.lightbox-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-cream);
+  background-color: rgba(124, 45, 62, 0.85);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.lightbox-button:hover,
+.lightbox-button:focus-visible {
+  background-color: var(--color-wine);
+}
+
+.lightbox-fechar {
+  position: absolute;
+  top: calc(-1 * var(--space-5));
+  right: 0;
+  z-index: 1;
+}
+
+/* ---------- Responsivo ---------- */
 @media screen and (max-width: 768px) {
-  .foto-item {
-    padding: var(--space-2);
-    max-width: 95%;
+  .fotos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-3);
   }
 
-  .foto-item img {
-    max-height: 60vh;
+  .lightbox {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .lightbox-figure img {
+    max-height: 70vh;
+  }
+
+  .lightbox-anterior,
+  .lightbox-proxima {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox-anterior {
+    left: calc(-1 * var(--space-3));
+  }
+
+  .lightbox-proxima {
+    right: calc(-1 * var(--space-3));
+  }
+
+  .lightbox-fechar {
+    top: calc(-1 * var(--space-9));
   }
 }
