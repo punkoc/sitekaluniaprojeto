@@ -1,11 +1,7 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* Ponto de entrada de estilos: importa a base global do Design System
+   (que por sua vez importa os tokens). Estilos específicos de cada
+   componente/página vivem ao lado do seu arquivo .js. */
+@import './styles/base.css';
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
