@@ -28,21 +28,23 @@
 
 .kalunia-arrow {
   flex: 0 0 auto;
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
-  border: none;
-  border-radius: 50%;
+  background: var(--color-wine);
+  color: var(--color-on-wine);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
   width: 2.75rem;
   height: 2.75rem;
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
   z-index: 1;
+  transition: background var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
 .kalunia-arrow:hover,
 .kalunia-arrow:focus-visible {
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--color-bordeaux);
 }
 
 .kalunia-arrow:focus-visible {
@@ -67,12 +69,20 @@
   border-radius: 50%;
   border: none;
   padding: 0;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--color-ink-soft);
+  opacity: 0.45;
   cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.kalunia-dot:hover {
+  opacity: 0.8;
 }
 
 .kalunia-dot.is-active {
-  background: currentColor;
+  background: var(--color-gold);
+  opacity: 1;
 }
 
 .kalunia-dot:focus-visible {

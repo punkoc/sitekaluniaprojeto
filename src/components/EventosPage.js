@@ -17,26 +17,32 @@ const EventosPage = () => {
   };
 
   const items = Array.from({ length: totalFotos }, (_, i) => (
-    <div className="carousel-item-evento" key={i}>
+    <figure className="carousel-item-evento" key={i}>
       <img
         src={`${process.env.PUBLIC_URL}/images/eventos/${i + 1}.jpg`}
-        alt={`Evento ${i + 1}`}
+        alt={`Registro do evento ${i + 1}`}
         className={`foto-evento ${classes[i] || ""}`}
         onLoad={(e) => handleImageLoad(i, e)}
+        loading="lazy"
       />
-    </div>
+    </figure>
   ));
 
   return (
-    <div className="eventos-container">
-      <h2>Eventos do Coletivo</h2>
-      <p>
-        Lançamento do livro "Salada Literária" do escritor <strong>Georges Elia Zaki.</strong>{" "}
-        <span className="highlight"></span>
-      </p>
+    <main className="eventos-container">
+      <header className="page-header">
+        <p className="eyebrow">Coletivo Literário Kalúnia</p>
+        <h1 className="page-title">Eventos do Coletivo</h1>
+        <p className="page-intro">
+          Lançamento do livro "Salada Literária" do escritor <strong>Georges Elia Zaki.</strong>{" "}
+          <span className="highlight"></span>
+        </p>
+      </header>
 
-      <Carousel items={items} />
-    </div>
+      <section aria-label="Fotos dos eventos">
+        <Carousel items={items} />
+      </section>
+    </main>
   );
 };
 

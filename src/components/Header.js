@@ -7,10 +7,11 @@ const Header = () => {
       <div className="header-content">
         <img
           src={`${process.env.PUBLIC_URL}/bannerkalunia.png`}
-          alt="Logo"
+          alt="Logo do Coletivo Literário Kalúnia"
           className="logo"
         />
         <h1>Coletivo Literário Kalúnia</h1>
+        <p className="header-kicker">literatura · cultura · Atibaia e região</p>
       </div>
     </header>
   );

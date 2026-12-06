@@ -1,12 +1,16 @@
 import React from "react";
-import "./SobrePage.css"; // Arquivo CSS para estilização
+import "./SobrePage.css";
 
 const SobrePage = () => {
   return (
-    <div className="sobre-container">
-      <div className="sobre-content"> {/* Adicionado para criar a área branca */}
-        <h2>Sobre o Coletivo Kalúnia</h2>
-        <p>
+    <main className="sobre-container">
+      <header className="page-header">
+        <p className="eyebrow">Coletivo Literário Kalúnia</p>
+        <h1 className="page-title">Sobre o Coletivo Kalúnia</h1>
+      </header>
+
+      <article className="sobre-content container">
+        <p className="sobre-texto">
           HISTÓRICO  
           Em 2017 um grupo de amigos se reunia na cidade de Atibaia, interior de São Paulo para fundar um coletivo literário com um nome bem sugestivo: Kalúnia. A escolha se deu, como protesto às normatizações e aos esquemas sempre redondinhos nos quais a literatura “deve” se equilibrar. E não! Definitivamente não somos caluniadores. Nem com c e nem com K. Somos sim, palavras caminhantes que se afinam com um mundo em constante mudança. 
 Nosso objetivo é caminhar ao encontro das boas histórias, dos poemas escondidos, perdidos e sem chance. Encontramos na literatura, uma espécie de alento para as dores do mundo, mas também é através dela que denunciamos as mazelas da atualidade. Por ela e com ela sorrimos, choramos, saboreamos as contradições tão presentes na vida das pessoas.
@@ -19,8 +23,8 @@ A arte nos transborda, nos move, e, sobretudo alimenta nossas esperanças. Clama
           Coordenadora  
           Coletivo Literário Kalúnia  
         </p>
-      </div>
-    </div>
+      </article>
+    </main>
   );
 };
 

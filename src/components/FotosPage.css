@@ -1,22 +1,17 @@
-.fotos-container {
-  background-color: #622b2b;
-  padding: 40px 20px;
-  min-height: 100vh;
-  text-align: center;
-}
+/* FotosPage — galeria de fotos do coletivo. */
 
-.fotos-container h2 {
-  color: #000000;
-  margin-bottom: 30px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* sombra no texto */
+.fotos-container {
+  padding-block: var(--space-8) var(--space-9);
+  text-align: center;
 }
 
 /* Item do carrossel */
 .foto-item {
-  background-color: rgba(255, 255, 255, 0.4); /* Mais transparente */
-  padding: 10px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
   margin: auto;
   max-width: 90%;
   display: flex;
@@ -28,7 +23,7 @@
 .foto-item img {
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   object-fit: contain;
   max-height: 80vh;
 }
@@ -36,15 +31,11 @@
 /* Responsivo */
 @media screen and (max-width: 768px) {
   .foto-item {
-    padding: 8px;
+    padding: var(--space-2);
     max-width: 95%;
   }
 
   .foto-item img {
     max-height: 60vh;
-  }
-
-  .fotos-container h2 {
-    font-size: 22px;
   }
 }

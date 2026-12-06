@@ -31,8 +31,11 @@ const TextosPage = () => {
   }, [selectedMonth]);
 
   return (
-    <div className="textos-container">
-      <h2>Textos do Mês</h2>
+    <main className="textos-container">
+      <header className="page-header">
+        <p className="eyebrow">Coletivo Literário Kalúnia</p>
+        <h1 className="page-title">Textos do Mês</h1>
+      </header>
       
       <div className="month-selector">
         {monthlyTexts.map(month => (
@@ -61,7 +64,7 @@ const TextosPage = () => {
           )}
         </div>
       )}
-    </div>
+    </main>
   );
 };
 

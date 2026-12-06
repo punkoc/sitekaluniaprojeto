@@ -10,7 +10,7 @@ import SobrePage from "./components/SobrePage";
 import EventosPage from "./components/EventosPage";
 import FotosPage from "./components/FotosPage"; // Importe a página
 
-// Página inicial
+// Página inicial — abertura editorial
 function Home() {
   const items = [
     <img
@@ -35,9 +35,14 @@ function Home() {
 
   return (
     <main>
-      <h1 className="titulo-home">B E M - V I N D O S(AS)!</h1>
-      <p>Site do Coletivo Literário Kalúnia.</p>
-      <Carousel items={items} className="alice-carousel" />
+      <section className="home-hero">
+        <p className="eyebrow">Coletivo Literário Kalúnia</p>
+        <h1 className="titulo-home">B E M - V I N D O S(AS)!</h1>
+        <p className="home-tagline">Site do Coletivo Literário Kalúnia.</p>
+      </section>
+      <section className="home-carousel container" aria-label="Fotos do coletivo">
+        <Carousel items={items} />
+      </section>
     </main>
   );
 }

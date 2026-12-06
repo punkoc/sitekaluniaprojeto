@@ -1,18 +1,27 @@
 import React from "react";
-import { Link } from "react-router-dom"; // Importando o Link do react-router-dom
+import { NavLink } from "react-router-dom";
 import "./Menu.css";
+
+const LINKS = [
+  { to: "/", label: "Página Inicial", end: true },
+  { to: "/escritores", label: "Escritores/as" },
+  { to: "/fotos", label: "Fotos" },
+  { to: "/eventos", label: "Eventos" },
+  { to: "/textos", label: "Textos do Mês" },
+  { to: "/sobre", label: "Sobre o Coletivo" },
+];
 
 const Menu = () => {
   return (
-    <nav className="menu">
+    <nav className="menu" aria-label="Navegação principal">
       <ul>
-        <li><Link to="/">Página Inicial</Link></li>
-        <li><Link to="/escritores">Escritores/as</Link></li>
-        <li><Link to="/fotos">Fotos</Link></li>
-        <li><Link to="/eventos">Eventos</Link></li>
-        <li><Link to="/textos">Textos do Mês</Link></li>
-        <li><Link to="/sobre">Sobre o Coletivo</Link></li>
-
+        {LINKS.map(({ to, label, end }) => (
+          <li key={to}>
+            <NavLink to={to} end={end}>
+              {label}
+            </NavLink>
+          </li>
+        ))}
       </ul>
     </nav>
   );

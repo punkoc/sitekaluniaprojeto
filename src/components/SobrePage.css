@@ -1,53 +1,35 @@
+/* SobrePage — página "Sobre" como peça editorial: cartão creme sobre
+   fundo creme, tipografia Merriweather preservada. */
+
 .sobre-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    min-height: 100vh;
-    padding: 0;
-    background-color: #622b2b; /* Fundo vermelho */
+  padding-block: var(--space-8) var(--space-9);
 }
 
 .sobre-content {
-    background: rgba(255, 255, 255, 0.9);
-    padding: 30px;
-    border-radius: 12px;
-    max-width: 900px;
-    width: 90%; /* Para telas menores, adapta melhor */
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-    margin: 0 auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-top: 3px solid var(--color-gold);
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius-lg);
+  max-width: var(--container-reading);
+  box-shadow: var(--shadow-md);
 }
 
-.sobre-container h2 {
-    font-size: 28px;
-    color: #333;
-    font-family: "Georgia", serif;
-    margin-bottom: 15px;
+.sobre-texto {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-ink);
+  text-align: justify;
+  line-height: var(--leading-loose);
+  margin: 0;
 }
 
-.sobre-container p {
-    font-size: 18px;
-    color: #555;
-    text-align: justify;
-    line-height: 1.6;
-    font-family: "Merriweather", serif;
-    margin-bottom: 0;
-}
-
-/* Responsividade para telas menores */
 @media (max-width: 768px) {
-    .sobre-content {
-        padding: 20px; /* Reduz o padding para caber melhor */
-        width: 95%;
-    }
+  .sobre-content {
+    padding: var(--space-5) var(--space-4);
+  }
 
-    .sobre-container h2 {
-        font-size: 22px; /* Reduz o tamanho do título */
-    }
-
-    .sobre-container p {
-        font-size: 16px; /* Reduz um pouco a fonte do texto */
-        line-height: 1.4;
-    }
+  .sobre-texto {
+    font-size: var(--text-sm);
+  }
 }

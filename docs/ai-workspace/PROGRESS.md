@@ -85,3 +85,37 @@
 - Node v20.19.0 (atende `^20.19.0 || >=22.12` do Vite 8).
 
 **Próxima etapa:** apresentar resultados ao usuário; então etapa 6 (Design System) e 7 (redesign radical das páginas) com as referências visuais em `docs/design-references/`.
+
+## 2026-12-06 — Etapa 6: Design System ✅
+
+**Feito:**
+- `src/styles/tokens.css` criado — tokens centralizados: cores (creme `#f5eee1`, vinho `#5a1e2b`, vinho profundo, bordô, dourado `#b08a3e` + variantes, ink, hairline dourado), tipografia (display **Playfair Display**, corpo **Merriweather** preservada, script **Caveat**, UI system), escala fluida `--text-xs..3xl`, espaçamentos 4px `--space-1..9`, alturas de linha, tracking, sombras, raios, transições, z-index, containers (max/reading).
+- `src/styles/base.css` criado — reset moderno, body com tokens, foco visível global (dourado), `prefers-reduced-motion`, `::selection` vinho, utilitários editoriais compartilhados: `.container`, `.page-header`, `.eyebrow`, `.page-title` (com filete dourado via `::after`) e `.page-intro`.
+- `src/index.css` reescrito: importa `styles/base.css` (única fonte de estilos globais); regra de `code` preservada.
+- `index.html`: links de fontes consolidados (8 → 1 link Google Fonts + preconnect). Fontes antigas (Nanum Pen Script, Pacifico, Satisfy, Great Vibes, Dancing Script, Parisienne) não são mais carregadas — grep confirma zero referências em `src/`.
+
+**Pendências Etapa 9 (index.html):** `lang="en"` → pt-BR, meta description duplicada (2 metas), meta viewport duplicada, `theme-color #000000`.
+
+## 2026-12-06 — Etapa 7: Redesign radical das páginas ✅
+
+**Diretrizes aplicadas** (referências em `docs/design-references/`): estética de revista literária digital — creme/papel, vinho, filetes dourados, tipografia editorial Playfair + Merriweather, espaçamentos generosos. Nenhuma imagem fictícia das referências foi usada como conteúdo.
+
+**Feito (por página/componente):**
+- **Header:** masthead vinho com textura `fundofundo.png` + véu gradiente; h1 escopado; kicker dourado uppercase "literatura · cultura · Atibaia e região" (derivado das metas existentes — nada inventado).
+- **Menu:** sticky, fundo vinho profundo, filetes dourados, `NavLink` com estado ativo, `aria-label="Navegação principal"`, rotas declarativas.
+- **App/Home:** `<main>` semântico; hero editorial (eyebrow + título "B E M - V I N D O S(AS)!" preservado + tagline preservada); carrossel em `.container`; textura de papel via `body::before` opacity 0.06.
+- **Escritores:** modal acessível (role=dialog, aria-modal, Escape, focus trap Tab/Shift+Tab, foco inicial no Fechar, devolução de foco ao card); cards navegáveis por teclado (role=button, tabIndex=0, Enter/Espaço); `loading="lazy"`; alts melhorados.
+- **Textos:** `<main>` + page-header (h2→h1 único); CSS morto removido (regras alice-carousel, tema roxo #6c5ce7) — 391→155 linhas.
+- **Eventos:** `<main>` + page-header com intro do evento preservada ("Salada Literária", Georges Elia Zaki); carrossel com lógica vertical/horizontal intacta (`handleImageLoad`); alts e lazy loading.
+- **Fotos:** `<main>` + page-header; cards creme com hairline dourado.
+- **Sobre:** texto histórico integral de Juliana Gobbe preservado; cartão creme editorial sobre fundo creme.
+- **Carousel.css:** setas vinho/dourado, dots dourados ativos — tokens.
+- **`src/logo.svg` removido** (era o logo React padrão do CRA, sem nenhuma referência no projeto — verificado via grep em `src/` e `public/`).
+
+**Varreduras de consistência:** zero ocorrências de `#622b2b`, de fontes antigas e de CSS morto em `src/`; todos os `var(--*)` referenciados existem em `tokens.css` (adicionado `--leading-loose` que faltava).
+
+**Validação:** `npm run build` OK — JS 305,71 kB (gzip **100,34 kB**), CSS 14,99 kB (gzip **3,71 kB**), 928 ms. Smoke test `vite preview` (4173): 6 rotas → **200**. Sem ferramenta de screenshot no ambiente — validação visual final cabe ao usuário (dev server na porta 3000).
+
+**Pendências conhecidas (não bloqueantes):** `monthlyTexts.js` mês 2 pula "26.png" — não alterado sem aprovação do usuário.
+
+**Próximas etapas:** 8 (otimização de imagens — atenção: 3 arquivos ~3 MB em `public/`), 9 (acessibilidade/SEO: lang pt-BR, metas duplicadas, theme-color, code splitting), 10 (testes automatizados).
