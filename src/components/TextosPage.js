@@ -45,7 +45,7 @@ const TextosPage = () => {
             />
           </button>
           <div className="image-counter" aria-hidden="true">
-            {index + 1} / {selectedMonth.images.length}
+            {index + 1} de {selectedMonth.images.length}
           </div>
         </div>
       ));
