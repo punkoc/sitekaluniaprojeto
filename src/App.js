@@ -54,9 +54,12 @@ function Home() {
       <section className="home-hero container">
         <div className="home-hero-texto">
           <p className="eyebrow">Coletivo Literário Kalúnia · Atibaia e região</p>
-          <h1 className="titulo-home">
-            <span className="titulo-linha">B E M -</span>{" "}
-            <span className="titulo-linha">V I N D O S(AS)!</span>
+          <h1 className="titulo-home" aria-label="BEM - VINDOS(AS)!">
+            {/* aria-hidden: as letras espaçadas são puramente decorativas;
+                o nome acessível vem do aria-label do h1, evitando que
+                leitores de tela soletrarem cada letra. */}
+            <span className="titulo-linha" aria-hidden="true">B E M -</span>{" "}
+            <span className="titulo-linha" aria-hidden="true">V I N D O S(AS)!</span>
           </h1>
           <p className="home-tagline">
             Site do Coletivo Literário Kalúnia — literatura, cultura e
