@@ -286,3 +286,11 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 **Docs finais:** `docs/ai-workspace/FINAL_REPORT.md` criado (resumo executivo, comparativo antes/depois, design, engenharia/qualidade, histórico de commits, pontos para validação humana, deploy Netlify). `README.md` reescrito (era o template genérico do CRA).
 
 **Estado final verificado:** `npm test` e `npm run build` executados após as mudanças finais de docs (sem alteração de código-fonte nesta etapa).
+
+## 2026-12-06 — NOVO LOGOTIPO (pedido do usuário) ✅
+
+**Alteração:** substituído o logotipo `public/bannerkalunia.png` pelo novo arquivo fornecido pelo usuário (`logoprosite.png`, 2,0 MB, 2172×724). Otimizado com sharp: bordas transparentes removidas (`trim`), redimensionado para 1200px de largura e paleta quantizada — **123 kB** (economia de ~94% vs. original). Mesmo caminho/filename → nenhuma mudança de código (Header.js e Footer.js referenciam `bannerkalunia.png` via `process.env.PUBLIC_URL`).
+
+**CSS:** `.logo` usa `height: clamp(72px, 12vw, 110px)` com `width: auto`; `.footer-logo` usa `height: 56px` — o novo aspect ratio (~2,9:1 vs. ~1,9:1 anterior) apenas alarga o logotipo renderizado, sem impacto de layout.
+
+**Validação:** build OK (356 ms, index.js 306,95 kB / gzip 100,56); 41 testes verdes (8 suites). Sem push.
