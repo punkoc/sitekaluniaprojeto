@@ -58,6 +58,30 @@
 
 **Validação pós-remoção:** `npm run build` OK em 1,4 s; bundle idêntico (JS gzip 78,21 kB). Nota Windows: servidores dev/preview residualmente ativos travam o `dist/` durante o build (`taskkill //F //IM node.exe` resolve).
 
-**Status geral das etapas aprovadas:** 1 ✅ (baseline, `BASELINE.md`) · 2 ✅ (Vite) · 3 ⏳ (revisão final de deps: react-router 6.30 vs 7, alice-carousel, vite 5→7, npm audit 12 restantes) · 4 ✅ · 5 ✅ · 6–10 ⏳ (aguardam apresentação dos resultados e aprovação para o redesign visual).
+**Status geral das etapas aprovadas:** 1 ✅ (baseline, `BASELINE.md`) · 2 ✅ (Vite) · 3 ✅ (revisão de dependências, ver seção abaixo) · 4 ✅ · 5 ✅ · 6–10 ⏳ (aguardam início do redesign visual).
 
-**Próxima etapa:** apresentar resultados ao usuário; então etapa 3 (revisão de dependências) e, após aprovação, etapa 6 (Design System).
+## 2026-12-06 — Etapa 3: Revisão de dependências ✅
+
+**Feito:**
+- `react-router-dom` 6.30 → **7.18** (mesma API usada pelo projeto — `BrowserRouter`/`Routes`/`Route` não mudaram; sem uso de APIs legadas como `Switch`/`withRouter`).
+- `web-vitals` 3 → **6** (API `onCLS`/`onINP` compatível; usado em `reportWebVitals.js`).
+- `react-alice-carousel` → **embla-carousel-react** (alternativa mais leve, acessível e mantida; componente compartilhado criado em `src/components/Carousel.js`).
+- `@testing-library/react` 13→**16**, `@testing-library/jest-dom` 5→**6**, `@testing-library/user-event` 13→**14** (dev).
+- React 18.2 → **19.3** (sem APIs legadas no código; ver tradeoff abaixo).
+- Vite 5.4 → **8.4.1** + `@vitejs/plugin-react` 4.7 → **6.3.1**.
+
+**Decisões de major (avaliadas conforme política do usuário):**
+- **React 19:** sem breaking changes relevantes neste projeto (sem context legacy, sem refs como string, sem findDOMNode). Tradeoff: JS gzip 76,6 → **100,0 kB** (react-dom 19 maior). Mitigação futura: code splitting por rota (etapa 9).
+- **react-router 7:** rodando em modo de compatibilidade com a API do v6; sem código legado. Sem risco adicional identificado.
+- **Vite 8 (Rolldown/oxc):** o parser padrão desabilita JSX em `.js` (convenção CRA preservada exige suporte). Solução: plugin customizado `jsx-in-js` em `vite.config.js` usando `transformWithOxc(code, id, { lang: 'jsx' })` (substitui o `transformWithEsbuild`, removido no Vite 8). Build funcional, **1,28 s**, e o bloco `optimizeDeps.esbuildOptions` (deprecated) foi removido do config.
+- **`npm audit fix --force`: nunca usado.**
+
+**Vulnerabilidades:** 96 (CRA, início) → 12 (Vite 5) → **0 com Vite 8.4.1**. Todas as 9 restantes eram de dev/build (browserslist, esbuild, lodash, nanoid, picomatch, postcss, source-map-js, terser via vite) e foram eliminadas pelo upgrade do Vite.
+
+**Validação (preview + dev, Vite 8.4.1):**
+- `npm run build`: **1,28 s**. JS gzip **99,81 kB** + chunk web-vitals 3,22 kB; CSS gzip **3,30 kB** (melhor que CRA 3,81 kB).
+- Smoke test `vite preview`: 6 rotas (`/`, `/escritores`, `/textos`, `/sobre`, `/eventos`, `/fotos`) → **200**; GA `G-8118SF6B32` presente.
+- Smoke test `vite dev` (porta 3000): 200 em `/` e `/src/index.js` (JSX em `.js` compila).
+- Node v20.19.0 (atende `^20.19.0 || >=22.12` do Vite 8).
+
+**Próxima etapa:** apresentar resultados ao usuário; então etapa 6 (Design System) e 7 (redesign radical das páginas) com as referências visuais em `docs/design-references/`.

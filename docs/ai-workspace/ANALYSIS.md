@@ -15,6 +15,18 @@ Data da análise: 2026-12-06 · Branch: `refactor-local-ai` · Commit base: `065
 | Analytics | gtag inline no `index.html` (G-8118SF6B32) | OK, manter funcionando. |
 | Deploy | Netlify (`homepage` no package.json + `_redirects` + `.netlify` ignorado) | Homepage hardcoded para URL de produção no package.json. |
 
+### Estado pós-refatoração (etapas 2–5 + etapa 3 concluídas)
+
+| Item | Antes | Depois |
+|---|---|---|
+| Bundler | `react-scripts` 5.0.1 (CRA, descontinuado) | **Vite 8.4.1** (`vite build` ~1,3 s; JSX em `.js` via plugin customizado `jsx-in-js`/oxc) |
+| React | 18.2 | **19.3** (sem APIs legadas; tradeoff: JS gzip 76,6→100,0 kB, mitigar com code splitting na etapa 9) |
+| Roteamento | `react-router-dom` 6.11 | **7.18** (API compatível v6) |
+| Carrossel | `react-alice-carousel` 2.7.1 | **embla-carousel-react** (componente compartilhado `src/components/Carousel.js`) |
+| Testes | testing-library em `dependencies` | devDependencies, versões atuais (RTL 16, jest-dom 6, user-event 14); suíte real entra na etapa 10 |
+| Vulnerabilidades | 96 (5 critical) | **0** (`npm audit`) |
+| Duplicados/lixo | ~68 MB + `build/` versionado | removidos (etapas 4–5) |
+
 ## 2. package.json — problemas encontrados
 
 - `name: "frontend"`, `author` vazio, descrição genérica → metadados incorretos.

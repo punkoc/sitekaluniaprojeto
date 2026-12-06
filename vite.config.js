@@ -1,16 +1,19 @@
-import { defineConfig, transformWithEsbuild } from 'vite';
+import { defineConfig, transformWithOxc } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Convenção CRA: JSX dentro de arquivos .js. O Vite só habilita o parser
-// JSX para .jsx/.tsx, então transformamos os .js de src/ com esbuild (loader jsx).
+// Convenção CRA: JSX dentro de arquivos .js. O parser do Vite 8 (oxc)
+// desabilita JSX para .js por padrão; usamos transformWithOxc com
+// lang: 'jsx' para preservar a convenção CRA (substitui o antigo
+// transformWithEsbuild, removido no Vite 8/Rolldown).
 function jsxInJs() {
   return {
     name: 'jsx-in-js',
+    enforce: 'pre',
     async transform(code, id) {
       const [file] = id.split('?');
       if (!file.endsWith('.js') || file.includes('node_modules')) return null;
-      const result = await transformWithEsbuild(code, id, { loader: 'jsx' });
-      return { code: result.code, map: null };
+      const result = await transformWithOxc(code, id, { lang: 'jsx' });
+      return { code: result.code, map: result.map };
     },
   };
 }
@@ -18,16 +21,10 @@ function jsxInJs() {
 // Migração CRA -> Vite.
 // `define` mantém o código-fonte inalterado: as 10 ocorrências de
 // process.env.PUBLIC_URL em src/ são resolvidas em build-time para "/".
-// O loader "jsx" para arquivos .js preserva a convenção CRA (JSX em .js).
 export default defineConfig({
   plugins: [jsxInJs(), react()],
   define: {
     'process.env.PUBLIC_URL': JSON.stringify('/'),
-  },
-  optimizeDeps: {
-    esbuildOptions: {
-      loader: { '.js': 'jsx' },
-    },
   },
   server: {
     port: 3000,
