@@ -88,5 +88,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/setupTests.js',
     css: false,
+    // Testes E2E (Playwright) vivem em e2e/ e NÃO pertencem ao Vitest.
+    include: ['src/**/*.{test,spec}.{js,jsx}'],
   },
 });
