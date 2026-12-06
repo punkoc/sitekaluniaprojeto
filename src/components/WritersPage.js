@@ -55,7 +55,7 @@ const WritersPage = () => {
   }, [selectedWriter]);
 
   return (
-    <main className="writers-container">
+    <main id="conteudo-principal" className="writers-container">
       <header className="page-header container">
         <p className="eyebrow">Coletivo Literário Kalúnia</p>
         <h1 className="page-title">Conheça nossos/as escritores/as</h1>

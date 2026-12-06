@@ -29,7 +29,7 @@ const EventosPage = () => {
   ));
 
   return (
-    <main className="eventos-container">
+    <main id="conteudo-principal" className="eventos-container">
       <header className="page-header">
         <p className="eyebrow">Coletivo Literário Kalúnia</p>
         <h1 className="page-title">Eventos do Coletivo</h1>

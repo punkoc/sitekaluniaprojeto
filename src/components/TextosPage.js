@@ -31,7 +31,7 @@ const TextosPage = () => {
   }, [selectedMonth]);
 
   return (
-    <main className="textos-container">
+    <main id="conteudo-principal" className="textos-container">
       <header className="page-header">
         <p className="eyebrow">Coletivo Literário Kalúnia</p>
         <h1 className="page-title">Textos do Mês</h1>
