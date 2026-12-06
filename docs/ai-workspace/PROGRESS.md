@@ -345,3 +345,31 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 **Limitações de validação:** sem navegador automatizado nesta sessão — validação visual (cores, contrastes, quebras de linha, overflow em 320–3840 px) permanece pendente de inspeção humana pelo usuário.
 
 **Estado pós-verificação:** npm audit 0 vulns; 41 testes verdes; build OK (index.js 306,93 kB / gzip 100,53; CSS 17,36 kB / gzip 4,06). Sem push.
+
+## 2026-12-06 — FASE 3: E2E AUTOMATIZADO (Playwright) + AUDITORIA AXE-CORE ✅
+
+**Contexto:** usuário reprovou a validação visual da Home (alinhamento horizontal das seções) e autorizou explicitamente Playwright, download de navegadores, screenshots automatizados, testes de overflow/centralização, axe-core e Lighthouse (se viável).
+
+**Correção de contraste AA (causa raiz registrada):**
+- **Problema:** axe-core reportava violação `color-contrast` (serious) em `.eyebrow` — dourado `--color-gold` (#b08a3e) sobre creme (#f5eee1) = 2,77:1, abaixo do mínimo AA de 4,5:1 para texto pequeno. Prejudica diretamente o público idoso.
+- **Causa raiz:** o token dourado foi projetado para fundos escuros (bandas vinho); usá-lo como cor de texto sobre fundo claro viola AA.
+- **Solução:** novo token `--color-gold-ink: #7d612c` (contraste 5,03:1 sobre creme) aplicado a `.eyebrow` em `base.css`. Preferiu-se corrigir a excluir a regra no axe.
+
+**Suíte Playwright (nova):**
+- `playwright.config.js` — testDir `e2e/`, chromium, workers 1, `webServer` executa `npm run build && vite preview --port 4173` (testa o artefato real de produção, não o dev server).
+- `e2e/home.spec.js` — screenshots fullPage da Home em 9 larguras (320–3840 px, salvas em `test-results/screenshots/`), teste de overflow horizontal e de centralização de containers (tolerância 24 px) em cada largura, verificação real de imagens (`naturalWidth > 0`, não apenas HTTP 200), título "Boas-vindas!".
+- `e2e/funcionalidades.spec.js` — 6 rotas sem erro de console, menu mobile, modal de escritores (abrir/Escape/restauração de foco), ampliação de textos literários (`image-zoom-button` → modal → Escape), carrosséis, lightbox, bloqueio de rolagem com modal aberto.
+- `e2e/acessibilidade.spec.js` — axe-core (tags `wcag2a,wcag2aa,wcag22aa`) nas 6 rotas; falha em violações critical/serious; JSON de violações anexado ao relatório HTML; teste extra de `lang="pt-BR"`.
+- `scripts/axe-audit.mjs` — diagnóstico avulso de acessibilidade (bug corrigido: `browser.newContext()` → `context.newPage()`).
+
+**Correção de infraestrutura de testes:**
+- O Vitest coletava os specs do Playwright (3 arquivos falhavam com "Playwright Test did not expect test()"). Solução: `test.include: ['src/**/*.{test,spec}.{js,jsx}']` no `vite.config.js` — as suítes agora são mutuamente exclusivas.
+- `package.json`: devDependencies `@playwright/test` + `@axe-core/playwright`; scripts `test:e2e`, `test:e2e:headed`, `test:e2e:report`. `.gitignore`: `playwright-report/`, `test-results/`.
+
+**Resultados (evidências reais, não estimativas):**
+- Playwright: **48/48 verdes** (~77 s, chromium headless) — incluindo auditoria axe sem violações critical/serious nas 6 rotas.
+- Vitest: **41/41 verdes** (8 suites).
+- Screenshots de evidência anexados ao relatório (320/768/1440/3840 px).
+- Lighthouse: não executado nesta sessão (sem Chrome/edge headless fora do Playwright para CLI lighthouse) — registrado como limitação; métricas LCP/CLS/TBT permanecem pendentes de medição.
+
+**Pendências que dependem de validação humana:** aprovação visual da composição da Home; decisão sobre Etapa 8 (otimização adicional de imagens) — permanece bloqueada até aprovação.
