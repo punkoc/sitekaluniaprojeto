@@ -1,7 +1,9 @@
 /* Footer — rodapé institucional em faixa vinho, consistente com o
    masthead: logotipo, navegação secundária e créditos. */
 .footer {
-  margin-top: var(--space-8);
+  /* Sem margem superior: o rodapé cola na seção anterior, evitando
+     a faixa creme indesejada entre "Sobre o Coletivo" e o rodapé. */
+  margin-top: 0;
   background-color: var(--color-wine-deep);
   border-top: 2px solid var(--color-gold);
   box-shadow: var(--shadow-wine);

@@ -155,7 +155,11 @@ body::before {
    Home — seções de revista (conteúdo interno das faixas)
    ------------------------------------------------------------------ */
 .home-section {
-  margin: 0;
+  /* A centralização horizontal vem de .container (margin-inline: auto).
+     App.css é importado depois de base.css, então esta regra NÃO deve
+     sobrescrever as margens horizontais — margin: 0 causava o bug de
+     alinhamento (seções grudadas à esquerda com espaço vazio à direita). */
+  margin-block: 0;
 }
 
 .home-section-header {
@@ -246,6 +250,8 @@ body::before {
 
 .home-writer img {
   width: 100%;
+  max-width: min(100%, 220px);
+  margin-inline: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
@@ -272,7 +278,7 @@ body::before {
 .home-writer-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--color-ink);
   line-height: var(--leading-snug);
 }
@@ -287,14 +293,16 @@ body::before {
   gap: var(--space-4);
 }
 
+/* Cards dos meses com composição de publicação literária:
+   filete dourado superior, respiro generoso e hierarquia tipográfica. */
 .home-month {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4) var(--space-5);
+  gap: var(--space-2);
+  padding: var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-hairline);
-  border-left: 3px solid var(--color-gold);
+  border-top: 3px solid var(--color-gold);
   border-radius: var(--radius-md);
   text-decoration: none;
   box-shadow: var(--shadow-sm);
@@ -316,14 +324,14 @@ body::before {
 .home-month-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-md);
+  font-size: var(--text-lg);
   color: var(--color-wine);
 }
 
 .home-month-count {
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-ink-soft);
 }
@@ -349,13 +357,15 @@ body::before {
   box-shadow: var(--shadow-sm);
 }
 
+/* Parágrafo institucional centralizado na faixa: composição
+   editorial própria, sem ocupar apenas uma extremidade da seção. */
 .home-sobre-texto {
   font-family: var(--font-body);
-  font-size: var(--text-base);
+  font-size: var(--text-md);
   line-height: var(--leading-loose);
   color: var(--color-ink);
-  text-align: justify;
-  margin: 0;
+  text-align: center;
+  margin: 0 auto;
   max-width: var(--container-reading);
 }
 
