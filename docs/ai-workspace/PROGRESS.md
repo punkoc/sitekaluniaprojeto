@@ -294,3 +294,11 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 **CSS:** `.logo` usa `height: clamp(72px, 12vw, 110px)` com `width: auto`; `.footer-logo` usa `height: 56px` — o novo aspect ratio (~2,9:1 vs. ~1,9:1 anterior) apenas alarga o logotipo renderizado, sem impacto de layout.
 
 **Validação:** build OK (356 ms, index.js 306,95 kB / gzip 100,56); 41 testes verdes (8 suites). Sem push.
+
+## 2026-12-06 — REVERSÃO AO LOGOTIPO ANTIGO (pedido do usuário) ✅
+
+**Contexto:** após a troca do logotipo (commit `725e23b`, novo arquivo "logoprosite.png" quantizado, 123 kB), o usuário optou por **voltar ao logotipo antigo** ("Pode ser o antigo do git tanto faz").
+
+**Ação:** restaurado o blob original de `public/bannerkalunia.png` a partir do Git (`HEAD~1`), md5 `84e493206948702f3b99502cfe0d17ae`, 74.681 bytes (1880×984, inclui a linha branca "Coletivo Literário Kalúnia" no topo). Verificado que o blob restaurado é byte a byte idêntico ao original. Nenhuma mudança de código (mesmo caminho/filename; Header.js e Footer.js inalterados). Arquivo temporário `oldlogo_tmp.png` removido da raiz.
+
+**Validação:** 41 testes verdes (8 suites); build OK (index.js 306,95 kB / gzip 100,56; CSS 15,94 kB / gzip 3,90). Sem push.
