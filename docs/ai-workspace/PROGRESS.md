@@ -138,3 +138,17 @@
 **Observação pré-existente (não é regressão):** `TextosPage.js` usa fallback `onError` → `/placeholder.png`, que **nunca existiu** no repositório (nem em `06590f1`). Na era CRA, esse 404 já era mascarado pelo fallback do dev server. Registrado para tratamento na Etapa 9.
 
 **Validação pós-correção:** dev serve `bannerkalunia.png`, `fotomeio/foto2/foto3`, retratos, eventos, textos e fotos com content-type/bytes corretos; `npm run build` OK (JS 305,71 kB / gzip 100,34 kB); preview de produção serve as mesmas imagens.
+
+## 2026-12-06 — CORREÇÃO REAL: valor da substituição de PUBLIC_URL ("") — regressão de imagens encerrada ✅
+
+**Diagnóstico adicional (screenshot do usuário ainda mostrava imagens quebradas após a 1ª correção):**
+A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando URLs como `//bannerkalunia.png` — o browser interpreta `//host` como URL protocolo-relativa e requisita `http://bannerkalunia.png` (domínio inexistente) → imagens quebradas. Fundos CSS continuavam OK porque o `url()` é resolvido pelo bundler sem passar pela constante.
+
+**Correção definitiva:** no plugin `craPublicUrl()` (vite.config.js), a substituição passou de `"/"` para `""` — replicando fielmente a convenção CRA (sem `homepage` relativo, `PUBLIC_URL` é string vazia; `${""}/arquivo.jpg` → `/arquivo.jpg`, root-relative). Os valores em `writers.json` (`/images/writerN.jpg`) e `monthlyTexts.js` já são root-relative e agora se encaixam sem double-slash.
+
+**Validação pós-correção:**
+- Dev (3000): código servido com `src: \`${""}/bannerkalunia.png\`` (resolve para `/bannerkalunia.png`); banner, fotomeio, writer4, eventos/29 retornam 200 + content-type de imagem.
+- Build: OK (JS 305,70 kB / gzip 100,34 kB); bundle contém `src:\`/bannerkalunia.png\`` literal, zero `process.env.PUBLIC_URL`.
+- Preview (4173): banner e retratos servidos com 200 + image/*.
+
+**Commit:** `fix: substituir PUBLIC_URL por string vazia (corrige URLs protocolo-relativas //arquivo)` — sem push.

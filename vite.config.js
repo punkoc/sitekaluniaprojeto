@@ -19,7 +19,10 @@ function jsxInJs() {
 }
 
 // Migração CRA -> Vite.
-// Convenção CRA: `process.env.PUBLIC_URL` é resolvido em build-time para "/".
+// Convenção CRA: `process.env.PUBLIC_URL` é resolvido em build-time para ""
+// (string vazia), de modo que `${PUBLIC_URL}/arquivo.jpg` vira
+// "/arquivo.jpg". Substituir por "/" geraria "//arquivo.jpg" (URL
+// protocolo-relativa -> http://arquivo.jpg) e quebraria as imagens.
 // O `define` de config do Vite 8 (Rolldown/oxc) NÃO é aplicado aos módulos
 // fonte no modo dev (confirmado empiricamente: o código chega ao navegador
 // com `process.env.PUBLIC_URL` literal -> ReferenceError). Substituímos via
@@ -33,7 +36,7 @@ function craPublicUrl() {
       if (file.includes('node_modules')) return null;
       const needle = 'process.env.PUBLIC_URL';
       if (!code.includes(needle)) return null;
-      return { code: code.split(needle).join(JSON.stringify('/')) };
+      return { code: code.split(needle).join(JSON.stringify('')) };
     },
   };
 }
