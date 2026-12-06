@@ -12,3 +12,7 @@ build/
 
 # Artefatos temporários da sessão de IA (saídas de teste etc.)
 .tmp-ai/
+
+# Playwright
+playwright-report/
+test-results/
