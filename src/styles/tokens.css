@@ -27,6 +27,7 @@
 
   /* Acento: dourado */
   --color-gold: #b08a3e;
+  --color-gold-ink: #7d612c;      /* dourado para TEXTO sobre fundos claros (AA: 5.03:1) */
   --color-gold-light: #d3b26a;
   --color-gold-soft: rgba(176, 138, 62, 0.35);
 
