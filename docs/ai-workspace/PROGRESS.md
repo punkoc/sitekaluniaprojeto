@@ -315,3 +315,33 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 - **Teste:** `routes.test.js` atualizado (`/BEM/i` → `/Boas-vindas/i`).
 
 **Validação:** 41 testes verdes (8 suites); build OK (index.js 306,93 kB / gzip 100,53; CSS 17,36 kB / gzip 4,06). Sem push. Validação visual pendente do usuário.
+
+## 2026-12-06 — FASE 2: VERIFICAÇÃO DE REGRESSÕES + AUDITORIA ✅
+
+**Verificação de Content-Type no build de produção** (`vite preview`, portas 4173–4175):
+- Rotas SPA (`/`, `/escritores`, `/textos`, `/sobre`, `/eventos`, `/fotos`) → 200 `text/html` (fallback SPA esperado; `_redirects` garante o mesmo no Netlify).
+- `/robots.txt` → 200 `text/plain`.
+- Imagens reais referenciadas pelo app → 200 com `Content-Type` correto (não HTML): `/bannerkalunia.png` → `image/png` (74,7 kB); `/images/writer1.jpg` → `image/jpeg`; `/images/textos/1_mes/1.webp` → `image/webp`; `/images/textos/2_mes/45.webp` → `image/webp`; `/images/textos/3_mes/21.jpg` → `image/jpeg`; `/images/eventos/13.jpg` → `image/jpeg`; `/images/fotos/foto1.jpg` e `foto29.jpg` → `image/jpeg`; `/images/background.jpg` → `image/jpeg`.
+- Nota: caminhos de teste errôneos (`/images/escritores/1.webp`, `/images/textos/1_mes/1.jpg`) retornam HTML via fallback da SPA — exatamente a armadilha documentada; os caminhos **reais** usados pelo app são os validados acima e estão cobertos pelo teste de regressão `assets-regression.test.js`.
+- `writers.json` referencia apenas `writer1.jpg`–`writer11.jpg` (11 arquivos únicos para 12 entradas; todas existem). A allowlist conhecida permanece: `3_mes/1.jpg`.
+
+**Checklist de auditoria das tarefas anteriores:**
+
+| Tarefa | Status | Evidência |
+|---|---|---|
+| Etapa 1 — baseline | Concluída | PROGRESS.md (entradas iniciais), ANALYSIS.md |
+| Etapa 2 — CRA → Vite | Concluída | `vite.config.js` (plugin `craPublicUrl`, base `""`), build OK; regressão de imagens corrigida em `6685e37`/etapa seguinte |
+| Etapa 3 — dependências | Concluída | `npm audit`: **0 vulnerabilidades**; react-alice-carousel substituído por carrossel próprio (`src/components/Carousel.js`) |
+| Etapa 4 — duplicados | Concluída | limpeza documentada; testes verdes; imagens restauradas conforme commit base 06590f1 |
+| Etapa 5 — build fora do Git + .gitignore | Concluída | `dist/` ignorado, histórico não reescrito |
+| Etapa 6 — Design System | Concluída | `src/styles/tokens.css` (paleta, tipografia, espaçamentos, container fluidos 1440–1600 px, bandas full-bleed) |
+| Etapa 7 — redesign (2 iterações) | Concluída (validação visual humana pendente) | commits de redesign; aprovação do usuário da 2ª iteração registrada |
+| Etapa 8 — otimização de imagens | Parcial — **bloqueada até validação visual humana** | public/ 405 MB → 40 MB (commit `65d2247`); conversões WebP concluídas; novas otimizações ficam condicionadas à aprovação visual da Fase 1 |
+| Etapa 9 — SEO/a11y/perf | Concluída | `lang="pt-BR"`, OG, Twitter Card, JSON-LD, GA (`G-8118SF6B32`), code splitting por rota (React.lazy), guard `overflow-x: clip` |
+| Etapa 10 — testes + CI | Concluída (E2E Playwright adiado deliberadamente) | 8 suites / 41 testes verdes; `.github/workflows/ci.yml` local |
+| Sitemap.xml | Parcial — depende de `SITE_URL` | emit-sitemap condicionado à env `SITE_URL` (não definida no Netlify; usuário deve definir para gerar o sitemap) |
+| Documentação final | Concluída | FINAL_REPORT.md, README.md reescrito, este diário |
+
+**Limitações de validação:** sem navegador automatizado nesta sessão — validação visual (cores, contrastes, quebras de linha, overflow em 320–3840 px) permanece pendente de inspeção humana pelo usuário.
+
+**Estado pós-verificação:** npm audit 0 vulns; 41 testes verdes; build OK (index.js 306,93 kB / gzip 100,53; CSS 17,36 kB / gzip 4,06). Sem push.
