@@ -183,3 +183,16 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 - `WritersPage.css`: `.modal-content` com fundo creme opaco, borda completa dourada discreta (1px `--color-gold-soft` + filete 3px dourado no topo) e sombra elegante; layout grid 2 colunas em desktop (retrato esquerda ~180–240px + bio direita com rolagem interna); coluna única em mobile (≤600px); nome em destaque; dimensões limitadas pela viewport.
 
 **Validação:** `npm run build` OK — JS 312,93 kB (gzip 101,67 kB), CSS 25,82 kB (gzip 5,30 kB), 724 ms. Sem órfãos da classe antiga `.close-button`. Validação visual final (desktop/mobile) cabe ao usuário.
+
+## 2026-12-06 — AJUSTES DE UX (item 2 da fila final; autorizado) ✅
+
+**Escopo:** indicadores de carrossel → contador textual; ampliação dos textos literários; tipografia confortável para público idoso; salvaguarda de overflow horizontal.
+
+**Implementado:**
+- `Carousel.js`/`Carousel.css`: removidos dots (indicadores excessivos em telas pequenas); agora exibe contador textual "N de M" (`aria-live="polite"`, numerais tabulares) quando há mais de 1 item.
+- `TextosPage.js`/`TextosPage.css`: removido `onError` apontando para `placeholder.png` (arquivo nunca existiu — fonte de imagens quebradas). Imagens de textos literários agora são botões com `cursor: zoom-in` que abrem um lightbox de leitura acessível (`role="dialog"`/`aria-modal`, ESC fecha, trava de rolagem via `body.lightbox-open`, foco vai ao ✕ e é restaurado à imagem de origem). `loading="eager"` apenas na 1ª imagem do mês selecionado; botões de mês com `aria-pressed` + `role="group"`.
+- `tokens.css`: `--text-base` 17–19px (antes 16–18px) e `--text-sm` 14→15px — melhora legibilidade de corpo de texto e menus para leitores idosos, sem alterar o layout aprovado.
+- `base.css`: `body { overflow-x: clip }` como salvaguarda contra overflow horizontal acidental.
+
+**Validação:** `npm run build` OK — JS 313,95 kB (gzip 101,85 kB), CSS 26,24 kB (gzip 5,37 kB), 617 ms. **Limitação:** sem ferramenta de screenshot/headless browser nesta sessão; contadores, lightbox de leitura e quebras de texto em 320–2560px exigem validação humana.
+

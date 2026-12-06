@@ -52,40 +52,17 @@
   outline-offset: 2px;
 }
 
-.kalunia-dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2rem;
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.kalunia-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: var(--color-ink-soft);
-  opacity: 0.45;
-  cursor: pointer;
-  transition: opacity var(--dur-fast) var(--ease-out),
-    background var(--dur-fast) var(--ease-out);
-}
-
-.kalunia-dot:hover {
-  opacity: 0.8;
-}
-
-.kalunia-dot.is-active {
-  background: var(--color-gold);
-  opacity: 1;
-}
-
-.kalunia-dot:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+/* Contador de posição ("N de M"). Substitui os dots, que ficavam
+   excessivos em carrosséis longos (ex.: 29 fotos de eventos). */
+.kalunia-counter {
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
 }

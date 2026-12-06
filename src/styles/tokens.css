@@ -55,8 +55,8 @@
 
   /* Escala fluida de tamanhos de texto */
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-sm: 0.9375rem; /* 15px: menus/textos secundários legíveis para público idoso */
+  --text-base: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem); /* 17–19px */
   --text-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
   --text-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.625rem);
   --text-xl: clamp(1.625rem, 1.3rem + 1.6vw, 2.375rem);

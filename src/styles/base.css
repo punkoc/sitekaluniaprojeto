@@ -26,6 +26,7 @@ html {
 
 body {
   min-height: 100vh;
+  overflow-x: clip; /* salvaguarda: elimina overflow horizontal acidental */
   background-color: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-body);

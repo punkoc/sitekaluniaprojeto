@@ -11,14 +11,16 @@ import "./Carousel.css";
  * Props:
  * - items: array de elementos React (um por slide).
  * - infinite: loop contínuo (padrão true, como no Alice).
- * - showDots / showArrows: controles (padrão true).
+ * - showArrows: setas de navegação (padrão true).
  * - onSlideChanged: callback (índice) a cada troca de slide.
  * - className: classe adicional no contêiner raiz.
+ *
+ * Indicador de posição: contador textual "N de M" (substitui os dots,
+ * que ficavam excessivos em carrosséis longos, ex.: 29 fotos de eventos).
  */
 export default function Carousel({
   items = [],
   infinite = true,
-  showDots = true,
   showArrows = true,
   onSlideChanged,
   className = "",
@@ -84,19 +86,10 @@ export default function Carousel({
         </button>
       )}
 
-      {showDots && hasMultiple && (
-        <div className="kalunia-dots">
-          {items.map((_, i) => (
-            <button
-              type="button"
-              key={i}
-              className={`kalunia-dot ${i === selectedIndex ? "is-active" : ""}`}
-              aria-label={`Ir para o slide ${i + 1} de ${items.length}`}
-              aria-current={i === selectedIndex}
-              onClick={() => emblaApi && emblaApi.scrollTo(i)}
-            />
-          ))}
-        </div>
+      {hasMultiple && (
+        <p className="kalunia-counter" aria-live="polite">
+          {selectedIndex + 1} de {items.length}
+        </p>
       )}
     </div>
   );
