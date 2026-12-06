@@ -1,4 +1,5 @@
 /* Menu.css */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 
 /* Menu Container */
 .menu {
@@ -81,5 +82,4 @@ text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
   }
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 

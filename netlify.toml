@@ -1,0 +1,8 @@
+# Configuração de build do Netlify (versionada).
+# Mantém o deploy funcionando após a migração CRA -> Vite:
+# o Vite emite o bundle em `dist/` (antes era `build/` no CRA).
+# As rotas SPA continuam sendo resolvidas por public/_redirects
+# (copiado para dist/ pelo Vite).
+[build]
+  command = "npm run build"
+  publish = "dist"

@@ -1,6 +1,11 @@
-
 *.log
 
 node_modules/
+dist/
+build/
+
 # Local Netlify folder
 .netlify
+
+# Vite cache
+.vite/
