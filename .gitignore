@@ -8,4 +8,7 @@ build/
 .netlify
 
 # Vite cache
-.vite/.tmp-ai/
+.vite/
+
+# Artefatos temporários da sessão de IA (saídas de teste etc.)
+.tmp-ai/
