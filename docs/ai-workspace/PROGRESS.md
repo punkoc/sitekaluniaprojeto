@@ -252,3 +252,37 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 **Validação:** `npm run build` OK (402 ms); com `SITE_URL` de teste o sitemap gerou 6 rotas corretamente (artefato de teste removido). `dist/_redirects` intacto (`/* /index.html 200`). `npm audit`: 0 vulnerabilidades.
 
 **Limitação:** sem Lighthouse/headless browser nesta sessão — métricas reais de LCP/CLS/TBT e scores exigem medição humana (sugestão: `npx lighthouse` ou Chrome DevTools no build de produção servido localmente).
+
+## 2026-12-06 — ETAPA 10: TESTES AUTOMATIZADOS ✅
+
+**Stack:** Vitest 4 (jsdom) + React Testing Library 16; setup em `src/setupTests.js` (mocks de `matchMedia`, `ResizeObserver`, `IntersectionObserver` — necessários porque Embla/carrosséis dependem deles). Config no bloco `test` de `vite.config.js`; script `npm test` (`vitest run`). `src/App.test.js` (CRA) substituído pelas suites em `src/__tests__/`.
+
+**8 suites, 41 testes — 100% verdes (`npx vitest run`, 3,8 s):**
+| Suite | Testes | Cobre |
+|---|---|---|
+| `routes.test.js` | 7 | As 6 rotas renderizam com H1 correto; fallback SPA |
+| `menu.test.js` | 5 | Menu mobile: abrir/fechar, aria-expanded, aria-controls, foco, fechamento ao navegar |
+| `writers-modal.test.js` | 7 | Abertura/fechamento (botão + Escape), fundo opaco (regressão do modal), foco |
+| `textos-page.test.js` | 7 | Seleção de mês, ampliação de textos, contador "1 de N" |
+| `fotos-lightbox.test.js` | 4 | Abertura/fechamento do lightbox, contador |
+| `carousel.test.js` | 2 | Navegação dos carrosséis Embla |
+| `data-integrity.test.js` | 5 | Integridade de writers.json/monthlyTexts.js; allowlist da única referência quebrada pré-existente (`3_mes/1.jpg`) |
+| `assets-regression.test.js` | 4 | Regressão CRA→Vite: caminhos de imagens em public/ |
+
+**Correções de acessibilidade feitas junto com os testes:**
+- Home h1: as letras espaçadas ("B E M - V I N D O S(AS)!" em spans) faziam leitores de tela soletrarem cada letra. Corrigido com `aria-label="BEM - VINDOS(AS)!"` no `<h1>` + `aria-hidden` nos spans decorativos. O teste agora busca pelo nome acessível.
+- Teste "fecha ao navegar" do menu: React Router v7 processa a mudança de rota em task posterior ao clique; asserção ajustada com `waitFor` (timing de teste, não bug do app — comportamento validado manualmente pelo usuário).
+
+**Build de produção:** OK — index.js 306,95 kB (gzip 100,56), CSS 15,94 kB (gzip 3,90), 357 ms. `npm audit`: 0 vulnerabilidades.
+
+**Playwright/E2E:** avaliado e **adiado deliberadamente** — exige download de browsers (~300 MB+) e o fluxo atual já valida comportamento em jsdom. Fica como evolução opcional documentada no FINAL_REPORT.
+
+**CI GitHub Actions:** workflow `.github/workflows/ci.yml` avaliado — ver seção seguinte (local, sem push).
+
+## 2026-12-06 — ETAPA 10 (CI) + DOCUMENTAÇÃO FINAL ✅
+
+**CI:** `.github/workflows/ci.yml` criado (Node 20: `npm ci` → `npm test` → `npm run build` → `npm audit --omit=dev`). Commit `a5b9156`. Arquivo local — push/ativação remota é decisão do usuário.
+
+**Docs finais:** `docs/ai-workspace/FINAL_REPORT.md` criado (resumo executivo, comparativo antes/depois, design, engenharia/qualidade, histórico de commits, pontos para validação humana, deploy Netlify). `README.md` reescrito (era o template genérico do CRA).
+
+**Estado final verificado:** `npm test` e `npm run build` executados após as mudanças finais de docs (sem alteração de código-fonte nesta etapa).
