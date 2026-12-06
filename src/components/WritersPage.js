@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./WritersPage.css";
 import writers from "../data/writers.json";
+import usePageMeta from "../hooks/usePageMeta";
 
 /**
  * Página de escritores/as: grade editorial de cards com modal de bio.
@@ -8,6 +9,10 @@ import writers from "../data/writers.json";
  * Escape, foco preso dentro do diálogo e devolvido ao card de origem.
  */
 const WritersPage = () => {
+  usePageMeta(
+    "Escritores · Coletivo Literário Kalúnia",
+    "Conheça as escritoras e os escritores do Coletivo Literário Kalúnia (Atibaia e região)."
+  );
   const [selectedWriter, setSelectedWriter] = useState(null);
   const [lastFocused, setLastFocused] = useState(null);
   const modalRef = useRef(null);

@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import { defineConfig, transformWithOxc } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -41,8 +42,37 @@ function craPublicUrl() {
   };
 }
 
+// Gera dist/sitemap.xml em closeBundle usando a URL real do deploy.
+// No Netlify a variável URL é definida automaticamente; localmente pode-se
+// definir SITE_URL. Sem URL configurada, o sitemap é ignorado (logado) —
+// nunca inventamos um domínio.
+const ROUTES = ['', '/escritores', '/textos', '/sobre', '/eventos', '/fotos'];
+function emitSitemap() {
+  return {
+    name: 'emit-sitemap',
+    apply: 'build',
+    closeBundle() {
+      const base = (process.env.SITE_URL || process.env.URL || '').replace(/\/+$/, '');
+      if (!base) {
+        this.warn('emit-sitemap: SITE_URL/URL não definida — dist/sitemap.xml não gerado.');
+        return;
+      }
+      const xml =
+        '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        ROUTES.map(
+          (r) =>
+            `  <url><loc>${base}${r || '/'}</loc></url>`
+        ).join('\n') +
+        '\n</urlset>\n';
+      writeFileSync('dist/sitemap.xml', xml);
+      console.log(`emit-sitemap: dist/sitemap.xml gerado (${ROUTES.length} rotas, base=${base})`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [craPublicUrl(), jsxInJs(), react()],
+  plugins: [craPublicUrl(), jsxInJs(), react(), emitSitemap()],
   server: {
     port: 3000,
     open: false,

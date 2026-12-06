@@ -1,3 +1,7 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow:
+
+# Sitemap: https://SEU-DOMINIO/sitemap.xml
+# (gerado em build-time; o Vite emite dist/sitemap.xml quando
+# SITE_URL/URL esta definida — no Netlify a URL é definida automaticamente.)

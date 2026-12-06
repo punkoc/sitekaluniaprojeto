@@ -2,12 +2,17 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./SobrePage.css";
 import { sobreColetivo } from "../data/coletivo";
+import usePageMeta from "../hooks/usePageMeta";
 
 /**
  * Página "Sobre o Coletivo": conteúdo histórico real, agora em fonte
  * única de verdade (src/data/coletivo.js), compartilhada com a Home.
  */
 const SobrePage = () => {
+  usePageMeta(
+    "Sobre o Coletivo · Coletivo Literário Kalúnia",
+    "A história e o propósito do Coletivo Literário Kalúnia, de Atibaia e região."
+  );
   return (
     <main id="conteudo-principal" className="sobre-container">
       <header className="page-header container">

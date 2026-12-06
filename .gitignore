@@ -8,4 +8,4 @@ build/
 .netlify
 
 # Vite cache
-.vite/
+.vite/.tmp-ai/

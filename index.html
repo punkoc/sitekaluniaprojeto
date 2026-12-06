@@ -1,38 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5a1e2b" />
 
-    <meta name="description" content="Seu site de escritores e escritoras de Atibaia e região. Literatura, cultura e eventos." />
-    <meta name="keywords" content="literatura, escritores, Atibaia, coletivo, textos, eventos" />
+    <meta name="description" content="Site do Coletivo Literário Kalúnia: literatura, cultura e eventos em Atibaia e região." />
     <meta name="author" content="Coletivo Kalúnia" />
+
+    <!-- Open Graph / Twitter Card (valores padrão; por rota, usePageMeta sobrescreve) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coletivo Literário Kalúnia" />
+    <meta property="og:title" content="Coletivo Literário Kalúnia" />
+    <meta property="og:description" content="Site do Coletivo Literário Kalúnia: literatura, cultura e eventos em Atibaia e região." />
+    <meta property="og:image" content="/logo512.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Coletivo Literário Kalúnia" />
+    <meta name="twitter:description" content="Site do Coletivo Literário Kalúnia: literatura, cultura e eventos em Atibaia e região." />
+    <meta name="twitter:image" content="/logo512.png" />
+
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Coletivo Literário Kalúnia</title>
+
+    <!-- Dados estruturados (schema.org) — apenas informações reais e verificáveis -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Coletivo Literário Kalúnia",
+      "alternateName": "Kalúnia",
+      "description": "Coletivo literário de Atibaia e região.",
+      "areaServed": "Atibaia e região"
+    }
+    </script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8118SF6B32"></script>
     <script>
-       window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-         gtag('js', new Date());
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8118SF6B32');
+    </script>
 
-       gtag('config', 'G-8118SF6B32');
-</script>
-    
-    <meta
-      name="description"
-      content="Site do Coletivo Literário Kalúnia"
-    />
-    <link rel="apple-touch-icon" href="/logo192.png" />
-    <link rel="manifest" href="/manifest.json" />
-    <title>Site Coletivo Kalúnia</title>
-
-  <!-- Tipografia: Playfair Display (display editorial) + Merriweather (corpo) + Caveat (script) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Caveat:wght@400;600&display=swap" rel="stylesheet" />
+    <!-- Tipografia: Playfair Display (display editorial) + Merriweather (corpo) + Caveat (script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Caveat:wght@400;600&display=swap" rel="stylesheet" />
   </head>
   <body>
     <noscript>Você precisa habilitar o JavaScript para executar este app.</noscript>

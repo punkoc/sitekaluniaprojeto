@@ -1,21 +1,29 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 import Carousel from "./components/Carousel";
 import Header from "./components/Header";
 import Menu from "./components/Menu";
 import Footer from "./components/Footer";
-import WritersPage from "./components/WritersPage"; // Página dos escritores
-import TextosPage from "./components/TextosPage"; // Importa a nova página
-import SobrePage from "./components/SobrePage";
-import EventosPage from "./components/EventosPage";
-import FotosPage from "./components/FotosPage"; // Importe a página
+import usePageMeta from "./hooks/usePageMeta";
+
+// Code splitting por rota: cada página abaixo vira um chunk próprio.
+// A Home permanece no bundle inicial por ser a porta de entrada (LCP).
+const WritersPage = lazy(() => import("./components/WritersPage"));
+const TextosPage = lazy(() => import("./components/TextosPage"));
+const SobrePage = lazy(() => import("./components/SobrePage"));
+const EventosPage = lazy(() => import("./components/EventosPage"));
+const FotosPage = lazy(() => import("./components/FotosPage"));
 import writers from "./data/writers.json";
 import { monthlyTexts } from "./data/monthlyTexts";
 import { sobreColetivo } from "./data/coletivo";
 
 // Página inicial — composição de revista literária digital
 function Home() {
+  usePageMeta(
+    "Coletivo Literário Kalúnia · Literatura, cultura e eventos em Atibaia e região",
+    "Site do Coletivo Literário Kalúnia: textos mensais, escritores, eventos e fotos de Atibaia e região."
+  );
   const abertura = [
     "/fotomeio.jpg",
     "/foto2.jpg",
@@ -149,14 +157,16 @@ function App() {
       <div className="app-container">
         <Header />
         <Menu />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/escritores" element={<WritersPage />} />
-          <Route path="/textos" element={<TextosPage />} /> {/* Adiciona a nova rota */}
-          <Route path="/sobre" element={<SobrePage />} /> {/* Nova rota */}
-          <Route path="/eventos" element={<EventosPage />} />
-          <Route path="/fotos" element={<FotosPage />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/escritores" element={<WritersPage />} />
+            <Route path="/textos" element={<TextosPage />} />
+            <Route path="/sobre" element={<SobrePage />} />
+            <Route path="/eventos" element={<EventosPage />} />
+            <Route path="/fotos" element={<FotosPage />} />
+          </Routes>
+        </Suspense>
         <Footer />
       </div>
     </Router>

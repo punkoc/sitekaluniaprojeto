@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Carousel from "./Carousel";
 import "./TextosPage.css";
 import { monthlyTexts } from "../data/monthlyTexts";
+import usePageMeta from "../hooks/usePageMeta";
 
 /**
  * Textos do Mês: seletor de meses + carrossel de páginas escaneadas.
@@ -12,6 +13,10 @@ import { monthlyTexts } from "../data/monthlyTexts";
  * fechar e é devolvido à imagem de origem, rolagem da página travada.
  */
 const TextosPage = () => {
+  usePageMeta(
+    "Textos do Mês · Coletivo Literário Kalúnia",
+    "Textos literários publicados mensalmente pelo Coletivo Literário Kalúnia."
+  );
   const [selectedMonth, setSelectedMonth] = useState(monthlyTexts[0] || null);
   const [images, setImages] = useState([]);
   const [zoomedImage, setZoomedImage] = useState(null);

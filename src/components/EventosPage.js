@@ -1,10 +1,15 @@
 import React, { useState, } from "react";
 import Carousel from "./Carousel";
 import "./EventosPage.css";
+import usePageMeta from "../hooks/usePageMeta";
 
 const totalFotos = 29; // Quantidade de fotos numeradas (1.jpg, 2.jpg, ...)
 
 const EventosPage = () => {
+  usePageMeta(
+    "Eventos · Coletivo Literário Kalúnia",
+    "Registros fotográficos dos eventos do Coletivo Literário Kalúnia."
+  );
   const [classes, setClasses] = useState({});
 
   const handleImageLoad = (index, e) => {

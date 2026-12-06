@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./FotosPage.css";
+import usePageMeta from "../hooks/usePageMeta";
 
 // Gera dinamicamente os caminhos das imagens (29 fotos reais do coletivo)
 const imagens = Array.from({ length: 29 }, (_, i) => `/images/fotos/foto${i + 1}.jpg`);
@@ -10,6 +11,10 @@ const imagens = Array.from({ length: 29 }, (_, i) => `/images/fotos/foto${i + 1}
  * fechamento por ESC/botão/sobreposição e devolução de foco ao abrir.
  */
 const FotosPage = () => {
+  usePageMeta(
+    "Fotos · Coletivo Literário Kalúnia",
+    "Galeria de fotos do Coletivo Literário Kalúnia: eventos, escritores e momentos do coletivo."
+  );
   const [selectedIndex, setSelectedIndex] = useState(null);
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
