@@ -1,25 +1,24 @@
-/* Header — masthead editorial: faixa vinho com textura, logo e título. */
+/* Header — masthead editorial compacto: faixa vinho com textura do
+   coletivo, logotipo original integrado e filete dourado. */
 .header {
   position: relative;
   overflow: hidden;
   background-color: var(--color-wine);
-  background-image: url('./fundofundo.png');
+  background-image: url('/fundofundo.png');
   background-size: cover;
   background-position: center;
-  padding-block: var(--space-8) var(--space-7);
-  text-align: center;
   border-bottom: 1px solid var(--color-hairline);
 }
 
-/* Véu vinho sobre a textura, garantindo contraste do texto */
+/* Véu vinho sobre a textura, garantindo contraste do logotipo */
 .header::before {
   content: '';
   position: absolute;
-  inset: 0;
+ inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(66, 20, 31, 0.78),
-    rgba(90, 30, 43, 0.88)
+    rgba(66, 20, 31, 0.8),
+    rgba(90, 30, 43, 0.9)
   );
   z-index: 1;
 }
@@ -30,23 +29,39 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2);
+  padding-block: var(--space-4) var(--space-4);
   padding-inline: var(--space-5);
 }
 
-.logo {
-  width: min(300px, 70vw);
-  height: auto;
-  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35));
+/* Filete dourado inferior sobre o véu */
+.header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold) 25%,
+    var(--color-gold) 75%,
+    transparent
+  );
+  z-index: 3;
 }
 
-.header h1 {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--text-xl);
-  letter-spacing: 0.04em;
-  color: var(--color-on-wine);
-  text-shadow: none;
+.logo {
+  width: auto;
+  height: clamp(72px, 12vw, 110px);
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35));
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.header-logo-link:hover .logo,
+.header-logo-link:focus-visible .logo {
+  transform: scale(1.03);
 }
 
 .header-kicker {
@@ -57,10 +72,28 @@
   text-transform: uppercase;
   color: var(--color-gold-light);
   margin: 0;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  /* Monitores grandes: masthead em linha — logo à esquerda,
+     sobretítulo à direita, aproveitando a largura horizontal. */
+  .header-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: min(100% - 2 * var(--space-6), var(--container-wide));
+    margin-inline: auto;
+  }
+
+  .header-kicker {
+    text-align: right;
+    max-width: 32ch;
+  }
 }
 
 @media (max-width: 768px) {
-  .header {
-    padding-block: var(--space-7) var(--space-6);
+  .logo {
+    height: 64px;
   }
 }

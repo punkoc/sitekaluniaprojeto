@@ -1,5 +1,7 @@
-/* Menu — navegação principal fixa (sticky) em faixa vinho, com estado
-   ativo dourado. Links em caixa alta espaçada (estilo editorial). */
+/* Menu — navegação principal em faixa vinho.
+   Desktop (>= 900px): barra horizontal sticky, links em caixa alta
+   espaçada (estilo editorial), estado ativo dourado.
+   Mobile: painel recolhível acionado por botão hambúrguer. */
 .menu {
   position: sticky;
   top: 0;
@@ -10,7 +12,7 @@
   box-shadow: var(--shadow-wine);
 }
 
-.menu ul {
+.menu-list {
   list-style: none;
   margin: 0 auto;
   padding: 0;
@@ -48,20 +50,106 @@
   border-bottom-color: var(--color-gold);
 }
 
-@media (max-width: 768px) {
-  .menu a {
-    padding: var(--space-3) var(--space-3);
-    letter-spacing: 0.12em;
-  }
+/* Botão hambúrguer — invisível no desktop */
+.menu-toggle {
+  display: none;
 }
 
-@media (max-width: 480px) {
-  .menu ul {
+/* ---------------------------------------------------------------
+   Mobile: painel recolhível
+   --------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-on-wine);
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: -2px;
+  }
+
+  /* Ícone hambúrguer → X quando aberto */
+  .menu-toggle-icon,
+  .menu-toggle-icon::before,
+  .menu-toggle-icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: var(--color-gold-light);
+    transition: transform var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .menu-toggle-icon {
+    position: relative;
+  }
+
+  .menu-toggle-icon::before,
+  .menu-toggle-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-toggle-icon::before {
+    top: -6px;
+  }
+
+  .menu-toggle-icon::after {
+    top: 6px;
+  }
+
+  .menu--open .menu-toggle-icon {
+    background-color: transparent;
+  }
+
+  .menu--open .menu-toggle-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu--open .menu-toggle-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .menu-list {
+    display: none;
+    flex-direction: column;
+    width: 100%;
     gap: 0;
+    padding-bottom: var(--space-2);
+  }
+
+  .menu--open .menu-list {
+    display: flex;
+  }
+
+  .menu-list li {
+    width: 100%;
+    border-top: 1px solid rgba(245, 238, 225, 0.08);
   }
 
   .menu a {
-    padding: var(--space-3) var(--space-2);
-    font-size: 0.6875rem;
+    padding: var(--space-3) var(--space-5);
+    letter-spacing: 0.12em;
+    border-bottom: none;
+    border-left: 2px solid transparent;
+  }
+
+  .menu a.active {
+    border-left-color: var(--color-gold);
   }
 }
