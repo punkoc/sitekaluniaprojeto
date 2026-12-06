@@ -81,4 +81,12 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
   },
+  // Etapa 10 — Vitest (config compartilhada com o Vite: os plugins
+  // craPublicUrl e jsxInJs também rodam em teste, garantindo que os
+  // caminhos de imagem dos testes sejam idênticos aos do build).
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/setupTests.js',
+    css: false,
+  },
 });
