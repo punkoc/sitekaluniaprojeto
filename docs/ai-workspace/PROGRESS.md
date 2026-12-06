@@ -170,3 +170,16 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 **Validação:** `npm run build` OK — JS 312,67 kB (gzip **101,64 kB**), CSS 25,39 kB (gzip 5,22 kB), 715 ms. Smoke test pendente no dev (abaixo). Sem ferramenta de screenshot — validação visual final cabe ao usuário.
 
 **Pendências:** etapa 8 (otimização de imagens) BLOQUEADA até validação visual do usuário; `placeholder.png` inexistente (TextosPage onError); `public/manifest.json` ainda "React App".
+
+## 2026-12-06 — CORREÇÃO: modal dos escritores com fundo transparente ✅
+
+**Sintoma reportado pelo usuário (validação manual):** o modal de biografia dos escritores apresentava fundo transparente, sobrepondo o texto à página e ficando ilegível.
+
+**Causa raiz (confirmada):** `var(--color-surface)` era usado em **7 pontos** (`App.css` ×2, `FotosPage.css`, `SobrePage.css`, `TextosPage.css`, `WritersPage.css` ×2), mas o token **nunca foi definido** em `tokens.css` (esquecido na Etapa 6). Em CSS, `var()` indefinido torna a declaração inválida → `background-color` caía para `transparent`. O lightbox da galeria **não** tinha o problema (usa `rgba` literal em `FotosPage.css`) — verificado.
+
+**Solução:**
+- `tokens.css`: token `--color-surface: #fcf8ef` (creme opaco) definido no bloco de estados/funcionais.
+- `WritersPage.js`: `role="dialog"`/`aria-modal`/`aria-labelledby` movidos para `.modal-content`; nome do escritor em `<h2 id="modal-escritor-nome">`; botão de fechar ✕ no canto superior direito (`aria-label="Fechar biografia"`) substituindo o botão "Fechar" inferior; trava de rolagem da página (`body.lightbox-open`) enquanto o modal está aberto.
+- `WritersPage.css`: `.modal-content` com fundo creme opaco, borda completa dourada discreta (1px `--color-gold-soft` + filete 3px dourado no topo) e sombra elegante; layout grid 2 colunas em desktop (retrato esquerda ~180–240px + bio direita com rolagem interna); coluna única em mobile (≤600px); nome em destaque; dimensões limitadas pela viewport.
+
+**Validação:** `npm run build` OK — JS 312,93 kB (gzip 101,67 kB), CSS 25,82 kB (gzip 5,30 kB), 724 ms. Sem órfãos da classe antiga `.close-button`. Validação visual final (desktop/mobile) cabe ao usuário.

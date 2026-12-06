@@ -36,6 +36,9 @@
   --color-on-wine: #f3e8d7;        /* texto principal sobre vinho */
   --color-on-wine-soft: #d8c3a9;   /* texto secundário sobre vinho */
 
+  /* Superfície de cartões, painéis e conteúdo (papel claro, opaco) */
+  --color-surface: #fcf8ef;
+
   /* Estados/funcionais */
   --color-focus: #b08a3e;
   --color-overlay: rgba(35, 12, 18, 0.72);

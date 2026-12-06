@@ -23,10 +23,12 @@ const WritersPage = () => {
     if (lastFocused) lastFocused.focus();
   };
 
-  // Escape fecha o modal; Tab circula dentro do diálogo (focus trap básico)
+  // Escape fecha o modal; Tab circula dentro do diálogo (focus trap básico);
+  // a rolagem da página é travada enquanto o modal está aberto.
   useEffect(() => {
     if (!selectedWriter) return;
     closeButtonRef.current?.focus();
+    document.body.classList.add("lightbox-open");
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -50,7 +52,10 @@ const WritersPage = () => {
     };
 
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.classList.remove("lightbox-open");
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedWriter]);
 
@@ -89,30 +94,36 @@ const WritersPage = () => {
       </section>
 
       {selectedWriter && (
-        <div
-          className="modal-overlay"
-          onClick={handleCloseModal}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Biografia de ${selectedWriter.name}`}
-        >
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <img
-              src={process.env.PUBLIC_URL + selectedWriter.image}
-              alt={`Retrato de ${selectedWriter.name}`}
-              className="modal-image"
-            />
-            <div
-              className="modal-bio"
-              dangerouslySetInnerHTML={{ __html: selectedWriter.bio }}
-            />
+        <div className="modal-overlay" onClick={handleCloseModal}>
+          <div
+            className="modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-escritor-nome"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               ref={closeButtonRef}
-              className="close-button"
+              className="modal-close"
               onClick={handleCloseModal}
+              aria-label="Fechar biografia"
             >
-              Fechar
+              ✕
             </button>
+            <h2 id="modal-escritor-nome" className="modal-name">
+              {selectedWriter.name}
+            </h2>
+            <div className="modal-body">
+              <img
+                src={process.env.PUBLIC_URL + selectedWriter.image}
+                alt={`Retrato de ${selectedWriter.name}`}
+                className="modal-image"
+              />
+              <div
+                className="modal-bio"
+                dangerouslySetInnerHTML={{ __html: selectedWriter.bio }}
+              />
+            </div>
           </div>
         </div>
       )}
