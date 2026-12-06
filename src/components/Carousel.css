@@ -1,0 +1,81 @@
+/* Carrossel compartilhado (Embla). Layout base: 1 slide visível por vez. */
+
+.kalunia-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.kalunia-viewport {
+  overflow: hidden;
+  flex: 1;
+  touch-action: pan-y pinch-zoom;
+}
+
+.kalunia-container {
+  display: flex;
+}
+
+/* Cada item clonado recebe .kalunia-slide; as classes originais
+   (carousel-image, foto-item, etc.) são preservadas. */
+.kalunia-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.kalunia-arrow {
+  flex: 0 0 auto;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.kalunia-arrow:hover,
+.kalunia-arrow:focus-visible {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.kalunia-arrow:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.kalunia-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.kalunia-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.kalunia-dot.is-active {
+  background: currentColor;
+}
+
+.kalunia-dot:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

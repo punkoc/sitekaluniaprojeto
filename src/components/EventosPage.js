@@ -1,6 +1,5 @@
 import React, { useState, } from "react";
-import AliceCarousel from "react-alice-carousel";
-import "react-alice-carousel/lib/alice-carousel.css";
+import Carousel from "./Carousel";
 import "./EventosPage.css";
 
 const totalFotos = 29; // Quantidade de fotos numeradas (1.jpg, 2.jpg, ...)
@@ -36,13 +35,7 @@ const EventosPage = () => {
         <span className="highlight"></span>
       </p>
 
-      <AliceCarousel
-        items={items}
-        infinite
-        mouseTracking
-        disableDotsControls={false}
-        disableButtonsControls={false}
-      />
+      <Carousel items={items} />
     </div>
   );
 };

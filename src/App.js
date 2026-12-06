@@ -1,8 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
-import AliceCarousel from "react-alice-carousel";
-import "react-alice-carousel/lib/alice-carousel.css";
+import Carousel from "./components/Carousel";
 import Header from "./components/Header";
 import Menu from "./components/Menu";
 import WritersPage from "./components/WritersPage"; // Página dos escritores
@@ -38,12 +37,7 @@ function Home() {
     <main>
       <h1 className="titulo-home">B E M - V I N D O S(AS)!</h1>
       <p>Site do Coletivo Literário Kalúnia.</p>
-      <AliceCarousel
-        infinite={true}
-        mouseDragEnabled={true}
-        items={items}
-        className="alice-carousel"
-      />
+      <Carousel items={items} className="alice-carousel" />
     </main>
   );
 }

@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from "react";
-import AliceCarousel from "react-alice-carousel";
-import "react-alice-carousel/lib/alice-carousel.css";
+import Carousel from "./Carousel";
 import "./TextosPage.css";
 import { monthlyTexts } from "../data/monthlyTexts";
 
 const TextosPage = () => {
   const [selectedMonth, setSelectedMonth] = useState(monthlyTexts[0] || null);
   const [images, setImages] = useState([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
     if (selectedMonth) {
@@ -32,22 +30,6 @@ const TextosPage = () => {
     }
   }, [selectedMonth]);
 
-  const handleDragStart = (e) => e.preventDefault();
-
-  const responsive = {
-    0: { items: 1 },
-    768: { items: 1 },
-    1024: { items: 1 },
-  };
-
-  const renderPrevButton = ({ isDisabled }) => {
-    return <span className={`custom-arrow prev ${isDisabled ? 'disabled' : ''}`}>❮</span>;
-  };
-
-  const renderNextButton = ({ isDisabled }) => {
-    return <span className={`custom-arrow next ${isDisabled ? 'disabled' : ''}`}>❯</span>;
-  };
-
   return (
     <div className="textos-container">
       <h2>Textos do Mês</h2>
@@ -60,7 +42,6 @@ const TextosPage = () => {
             onClick={() => {
               if (selectedMonth?.id !== month.id) {
                 setSelectedMonth(month);
-                setCurrentIndex(0);
               }
             }}
           >
@@ -73,21 +54,8 @@ const TextosPage = () => {
         <div className="carousel-container">
           <h3>{selectedMonth.name}</h3>
           {images.length > 0 ? (
-            <AliceCarousel
-              items={images}
-              activeIndex={currentIndex}
-              onSlideChanged={(e) => setCurrentIndex(e.item)}
-              infinite
-              controlsStrategy="alternate"
-              autoPlay={false}
-              mouseTracking
-              disableDotsControls={false}
-              disableButtonsControls={false}
-              renderPrevButton={renderPrevButton}
-              renderNextButton={renderNextButton}
-              responsive={responsive}
-              onDragStart={handleDragStart}
-            />
+            // key força reinicialização do carrossel ao trocar de mês
+            <Carousel key={selectedMonth.id} items={images} />
           ) : (
             <p className="no-images">Nenhuma imagem encontrada para este mês.</p>
           )}

@@ -1,6 +1,5 @@
 import React from "react";
-import AliceCarousel from "react-alice-carousel";
-import "react-alice-carousel/lib/alice-carousel.css";
+import Carousel from "./Carousel";
 import "./FotosPage.css";
 
 // Gera dinamicamente os caminhos das imagens
@@ -16,13 +15,7 @@ const FotosPage = () => {
   return (
     <div className="fotos-container">
       <h2>Galeria de Fotos</h2>
-      <AliceCarousel
-        items={items}
-        mouseTracking
-        infinite
-        disableDotsControls={false}
-        disableButtonsControls={false}
-      />
+      <Carousel items={items} />
     </div>
   );
 };
