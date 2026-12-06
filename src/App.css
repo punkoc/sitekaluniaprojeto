@@ -29,10 +29,28 @@ body::before {
 /* ------------------------------------------------------------------
    Home — abertura editorial
    ------------------------------------------------------------------ */
+/* Hero editorial: coluna única no mobile; em telas de ≥1024px vira uma
+   composição de duas colunas (texto à esquerda, fotografia à direita). */
 .home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
   text-align: center;
   padding-block: var(--space-8) var(--space-5);
-  padding-inline: var(--space-5);
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    text-align: left;
+    padding-block: var(--space-9) var(--space-6);
+  }
+
+  .home-hero .home-tagline {
+    margin-inline-start: 0;
+  }
 }
 
 .titulo-home {
@@ -57,10 +75,6 @@ body::before {
   font-style: italic;
   color: var(--color-ink-soft);
   text-align: center;
-}
-
-.home-carousel {
-  padding-bottom: var(--space-8);
 }
 
 /* Imagens do carrossel da Home */

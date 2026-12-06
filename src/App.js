@@ -41,21 +41,23 @@ function Home() {
 
   return (
     <main id="conteudo-principal">
-      {/* Abertura editorial */}
-      <section className="home-hero">
-        <p className="eyebrow">Coletivo Literário Kalúnia · Atibaia e região</p>
-        <h1 className="titulo-home">
-          <span className="titulo-linha">B E M -</span>{" "}
-          <span className="titulo-linha">V I N D O S(AS)!</span>
-        </h1>
-        <p className="home-tagline">
-          Site do Coletivo Literário Kalúnia — literatura, cultura e
-          comunidade em Atibaia e região.
-        </p>
-      </section>
-
-      <section className="home-carousel container" aria-label="Fotos do coletivo">
-        <Carousel items={abertura} />
+      {/* Abertura editorial — composição de duas colunas em desktop:
+          apresentação textual à esquerda, fotografia à direita */}
+      <section className="home-hero container">
+        <div className="home-hero-texto">
+          <p className="eyebrow">Coletivo Literário Kalúnia · Atibaia e região</p>
+          <h1 className="titulo-home">
+            <span className="titulo-linha">B E M -</span>{" "}
+            <span className="titulo-linha">V I N D O S(AS)!</span>
+          </h1>
+          <p className="home-tagline">
+            Site do Coletivo Literário Kalúnia — literatura, cultura e
+            comunidade em Atibaia e região.
+          </p>
+        </div>
+        <div className="home-hero-foto">
+          <Carousel items={abertura} />
+        </div>
       </section>
 
       {/* Escrita em destaque */}

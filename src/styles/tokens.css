@@ -113,11 +113,12 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ------------------------------------------------------------------
-     Layout
+     Layout — containers fluidos (aproveitam ~90% da largura disponível,
+     com teto entre 1440px e 1600px para seções principais)
      ------------------------------------------------------------------ */
-  --container-max: 1240px;
-  --container-wide: 1480px;
-  --container-reading: 66ch;
+  --container-max: min(90vw, 100rem);   /* seções principais: até 1600px */
+  --container-wide: min(92vw, 106rem);  /* cabeçalho/navegação: até 1696px */
+  --container-reading: 66ch;              /* textos longos/bios: conforto de leitura */
   --texture-opacity: 0.04;
   --header-z: 40;
   --nav-z: 50;
