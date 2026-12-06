@@ -54,16 +54,9 @@ function Home() {
       <section className="home-hero container">
         <div className="home-hero-texto">
           <p className="eyebrow">Coletivo Literário Kalúnia · Atibaia e região</p>
-          <h1 className="titulo-home" aria-label="BEM - VINDOS(AS)!">
-            {/* aria-hidden: as letras espaçadas são puramente decorativas;
-                o nome acessível vem do aria-label do h1, evitando que
-                leitores de tela soletrarem cada letra. */}
-            <span className="titulo-linha" aria-hidden="true">B E M -</span>{" "}
-            <span className="titulo-linha" aria-hidden="true">V I N D O S(AS)!</span>
-          </h1>
+          <h1 className="titulo-home">Boas-vindas!</h1>
           <p className="home-tagline">
-            Site do Coletivo Literário Kalúnia — literatura, cultura e
-            comunidade em Atibaia e região.
+            Literatura, cultura e comunidade em Atibaia e região.
           </p>
         </div>
         <div className="home-hero-foto">
@@ -71,8 +64,9 @@ function Home() {
         </div>
       </section>
 
-      {/* Escrita em destaque */}
-      <section className="home-section container" aria-labelledby="home-escritores">
+      {/* Escritores e escritoras — faixa bege levemente mais escura */}
+      <section className="home-band home-band--writers" aria-labelledby="home-escritores">
+      <div className="container home-section">
         <header className="home-section-header">
           <h2 className="home-section-title" id="home-escritores">
             Escritores e escritoras
@@ -95,10 +89,12 @@ function Home() {
             </li>
           ))}
         </ul>
+      </div>
       </section>
 
-      {/* Textos do mês */}
-      <section className="home-section container" aria-labelledby="home-textos">
+      {/* Textos do mês — faixa vinho: destaque editorial */}
+      <section className="home-band home-band--wine" aria-labelledby="home-textos">
+      <div className="container home-section">
         <header className="home-section-header">
           <h2 className="home-section-title" id="home-textos">
             Textos do mês
@@ -119,34 +115,38 @@ function Home() {
             </li>
           ))}
         </ul>
+      </div>
       </section>
 
-      {/* Eventos + sobre o coletivo */}
-      <div className="home-split container">
-        <section className="home-section" aria-labelledby="home-eventos">
-          <header className="home-section-header">
-            <h2 className="home-section-title" id="home-eventos">
-              Eventos
-            </h2>
-            <Link className="home-section-link" to="/eventos">
-              Ver galeria
-            </Link>
-          </header>
-          <div className="home-eventos">{eventosDestaque}</div>
-        </section>
-
-        <section className="home-section" aria-labelledby="home-sobre">
-          <header className="home-section-header">
-            <h2 className="home-section-title" id="home-sobre">
-              Sobre o coletivo
-            </h2>
-            <Link className="home-section-link" to="/sobre">
-              Ler o histórico
-            </Link>
-          </header>
-          <p className="home-sobre-texto">{sobreColetivo.paragrafos[0]}</p>
-        </section>
+      {/* Eventos — faixa clara com composição fotográfica */}
+      <section className="home-band home-band--light" aria-labelledby="home-eventos">
+      <div className="container home-section">
+        <header className="home-section-header">
+          <h2 className="home-section-title" id="home-eventos">
+            Eventos
+          </h2>
+          <Link className="home-section-link" to="/eventos">
+            Ver galeria
+          </Link>
+        </header>
+        <div className="home-eventos">{eventosDestaque}</div>
       </div>
+      </section>
+
+      {/* Sobre o coletivo — faixa vinho profundo, ritmo final da página */}
+      <section className="home-band home-band--wine-deep" aria-labelledby="home-sobre">
+      <div className="container home-section">
+        <header className="home-section-header">
+          <h2 className="home-section-title" id="home-sobre">
+            Sobre o coletivo
+          </h2>
+          <Link className="home-section-link" to="/sobre">
+            Ler o histórico
+          </Link>
+        </header>
+        <p className="home-sobre-texto">{sobreColetivo.paragrafos[0]}</p>
+      </div>
+      </section>
     </main>
   );
 }

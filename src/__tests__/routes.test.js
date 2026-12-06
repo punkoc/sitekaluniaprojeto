@@ -32,7 +32,7 @@ async function expectH1(route, pattern) {
 
 describe('as seis rotas renderizam', () => {
   it('/ — Home', async () => {
-    await expectH1('/', /BEM/i);
+    await expectH1('/', /Boas-vindas/i);
   });
 
   it('/escritores — título correto e 12 escritores', async () => {

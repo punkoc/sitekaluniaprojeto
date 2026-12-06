@@ -4,6 +4,7 @@
   position: relative;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   width: 100%;
 }
@@ -53,10 +54,13 @@
 }
 
 /* Contador de posição ("N de M"). Substitui os dots, que ficavam
-   excessivos em carrosséis longos (ex.: 29 fotos de eventos). */
+   excessivos em carrosséis longos (ex.: 29 fotos de eventos).
+   Posicionado abaixo da fotografia, centralizado, para consistência
+   visual em todos os carrosséis. */
 .kalunia-counter {
-  flex: 0 0 auto;
-  min-width: 4.5rem;
+  flex: 0 0 100%;
+  order: 3;
+  margin-top: 0.5rem;
   text-align: center;
   font-family: var(--font-ui);
   font-size: var(--text-sm);

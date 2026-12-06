@@ -302,3 +302,16 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 **Ação:** restaurado o blob original de `public/bannerkalunia.png` a partir do Git (`HEAD~1`), md5 `84e493206948702f3b99502cfe0d17ae`, 74.681 bytes (1880×984, inclui a linha branca "Coletivo Literário Kalúnia" no topo). Verificado que o blob restaurado é byte a byte idêntico ao original. Nenhuma mudança de código (mesmo caminho/filename; Header.js e Footer.js inalterados). Arquivo temporário `oldlogo_tmp.png` removido da raiz.
 
 **Validação:** 41 testes verdes (8 suites); build OK (index.js 306,95 kB / gzip 100,56; CSS 15,94 kB / gzip 3,90). Sem push.
+
+## 2026-12-06 — REFINAMENTO VISUAL FINAL DA HOME (fase 1 do pedido de finalização) ✅
+
+**Pedido do usuário:** ritmo visual editorial na Home (evitar monotonia de fundo creme), reformulação do hero, reorganização do grid de escritores, destaque para a seção de textos do mês, separação entre Eventos e Sobre, aproveitamento horizontal em monitores grandes.
+
+**Alterações implementadas:**
+- **Tokens** (`src/styles/tokens.css`): novos tokens de fundo de seção `--bg-section-hero`, `--bg-section-writers`, `--bg-section-wine`, `--bg-section-light`, `--bg-section-wine-deep` (decisões visuais centralizadas no Design System).
+- **Home** (`src/App.js`): título "Boas-vindas!" (caixa normal, sem espaçamento entre letras), subtítulo "Literatura, cultura e comunidade em Atibaia e região."; seções em faixas full-bleed `home-band--{writers,wine,light,wine-deep}` (Escritores bege, Textos do mês vinho, Eventos claro, Sobre vinho profundo); `.home-split` removido (Eventos e Sobre agora em faixas próprias); ids de âncora preservados.
+- **App.css**: `.titulo-home` com `letter-spacing: 0`, `line-height: tight` e filete dourado `::after`; `.home-tagline` sem centralização forçada (alinhamento herdado do hero); `.carousel-image` da Home escopado em `.home-hero-foto .carousel-image` (elimina colisão com `TextosPage.css`); grid `.home-writers` estável por breakpoint (2 → 3 ≥640px → 4 ≥900px → 6 ≥1280px, duas linhas equilibradas para os 12 escritores); `.home-eventos` 2 → 4 colunas ≥768px; overrides de tipografia/links dourados nas bandas escuras.
+- **Carousel.css**: contador "N de M" reposicionado abaixo da fotografia e centralizado em todos os carrosséis (`flex-wrap` + `order: 3`), eliminando vazamento/assimetria e mantendo consistência.
+- **Teste:** `routes.test.js` atualizado (`/BEM/i` → `/Boas-vindas/i`).
+
+**Validação:** 41 testes verdes (8 suites); build OK (index.js 306,93 kB / gzip 100,53; CSS 17,36 kB / gzip 4,06). Sem push. Validação visual pendente do usuário.

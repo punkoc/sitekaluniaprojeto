@@ -39,6 +39,17 @@
   /* Superfície de cartões, painéis e conteúdo (papel claro, opaco) */
   --color-surface: #fcf8ef;
 
+  /* ------------------------------------------------------------------
+     Fundos de seção (faixas full-bleed da Home) — ritmo visual editorial.
+     Centralizado aqui para que a composição das bandas seja controlada
+     exclusivamente pelos tokens do Design System.
+     ------------------------------------------------------------------ */
+  --bg-section-hero: transparent;            /* creme base + textura de papel */
+  --bg-section-writers: var(--color-cream-dark);
+  --bg-section-wine: var(--color-wine);
+  --bg-section-light: var(--color-paper);
+  --bg-section-wine-deep: var(--color-wine-deep);
+
   /* Estados/funcionais */
   --color-focus: #b08a3e;
   --color-overlay: rgba(35, 12, 18, 0.72);

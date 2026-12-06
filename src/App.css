@@ -57,15 +57,22 @@ body::before {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: var(--text-3xl);
-  letter-spacing: 0.06em;
+  /* Letter-spacing neutro: sem espaçamento artificial entre letras */
+  letter-spacing: 0;
+  line-height: var(--leading-tight);
   color: var(--color-wine);
   margin-top: var(--space-4);
   text-shadow: none;
 }
 
-/* Evita quebras no meio de cada metade do título em telas pequenas */
-.titulo-linha {
-  white-space: nowrap;
+/* Filete dourado discreto abaixo do título do hero */
+.titulo-home::after {
+  content: '';
+  display: block;
+  width: 4rem;
+  height: 2px;
+  background: var(--color-gold);
+  margin-top: var(--space-4);
 }
 
 .home-tagline {
@@ -74,11 +81,11 @@ body::before {
   font-size: var(--text-md);
   font-style: italic;
   color: var(--color-ink-soft);
-  text-align: center;
 }
 
-/* Imagens do carrossel da Home */
-.carousel-image {
+/* Imagens do carrossel da Home — escopado para não colidir com
+   .carousel-image definido em TextosPage.css (object-fit: contain). */
+.home-hero-foto .carousel-image {
   width: 100%;
   height: auto;
   object-fit: cover;
@@ -87,10 +94,68 @@ body::before {
 }
 
 /* ------------------------------------------------------------------
-   Home — seções de revista (escritores, textos, eventos, sobre)
+   Home — faixas full-bleed (ritmo visual editorial)
+   Fundos centralizados nos tokens --bg-section-* de tokens.css.
+   ------------------------------------------------------------------ */
+.home-band {
+  padding-block: var(--space-8);
+}
+
+.home-band--writers {
+  background: var(--bg-section-writers);
+}
+
+.home-band--wine {
+  background: var(--bg-section-wine);
+}
+
+.home-band--light {
+  background: var(--bg-section-light);
+}
+
+.home-band--wine-deep {
+  background: var(--bg-section-wine-deep);
+}
+
+/* Tipografia das bandas escuras (vinho / vinho profundo) */
+.home-band--wine .home-section-title,
+.home-band--wine-deep .home-section-title {
+  color: var(--color-on-wine);
+}
+
+.home-band--wine .home-section-header,
+.home-band--wine-deep .home-section-header {
+  border-bottom-color: var(--color-gold-soft);
+}
+
+.home-band--wine .home-section-link,
+.home-band--wine-deep .home-section-link {
+  color: var(--color-on-wine-soft);
+}
+
+.home-band--wine .home-section-link:hover,
+.home-band--wine .home-section-link:focus-visible,
+.home-band--wine-deep .home-section-link:hover,
+.home-band--wine-deep .home-section-link:focus-visible {
+  color: var(--color-gold-light);
+  border-bottom-color: var(--color-gold-light);
+}
+
+.home-band--wine-deep .home-sobre-texto {
+  color: var(--color-on-wine);
+}
+
+@media (min-width: 1024px) {
+  .home-band {
+    padding-block: var(--space-9);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Home — seções de revista (conteúdo interno das faixas)
    ------------------------------------------------------------------ */
 .home-section {
-  margin-top: var(--space-8);
+  margin: 0;
 }
 
 .home-section-header {
@@ -140,14 +205,34 @@ body::before {
   border-bottom-color: var(--color-gold);
 }
 
-/* Retratos dos/as escritores/as na Home */
+/* Retratos dos/as escritores/as na Home — grid estável por breakpoint:
+   2 colunas no mobile, 3 em tablets, 4 em telas médias, 6 em desktops
+   largos (duas linhas equilibradas para os 12 escritores). */
 .home-writers {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-5) var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .home-writers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .home-writers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-writers {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 .home-writer {
@@ -243,24 +328,17 @@ body::before {
   color: var(--color-ink-soft);
 }
 
-/* Eventos + sobre lado a lado em telas médias/grandes */
-.home-split {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-}
-
-@media (min-width: 900px) {
-  .home-split {
-    grid-template-columns: 1.2fr 1fr;
-    align-items: start;
-  }
-}
-
+/* Galeria de eventos — 2 colunas no mobile, 4 a partir de tablets */
 .home-eventos {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .home-eventos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .home-evento-foto {
@@ -284,9 +362,5 @@ body::before {
 @media (max-width: 480px) {
   .home-hero {
     padding-block: var(--space-7) var(--space-5);
-  }
-
-  .home-writers {
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   }
 }
