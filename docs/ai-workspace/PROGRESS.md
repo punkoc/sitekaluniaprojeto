@@ -152,3 +152,21 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 - Preview (4173): banner e retratos servidos com 200 + image/*.
 
 **Commit:** `fix: substituir PUBLIC_URL por string vazia (corrige URLs protocolo-relativas //arquivo)` — sem push.
+
+## 2026-12-06 — SEGUNDA ITERAÇÃO DE DESIGN (autorizada; etapa 8 segue bloqueada) ✅
+
+**Escopo aprovado pelo usuário:** cabeçalho compacto, menu mobile acessível, quebra de títulos corrigida, espaçamentos reduzidos, textura de papel discreta, Home em formato de revista literária digital, cards de escritores maiores, galeria de fotos em grid com lightbox acessível, rodapé completo, uso horizontal em telas grandes, contraste confortável. Somente conteúdos e fotografias reais.
+
+**Implementado:**
+- **Home (App.js/App.css):** reescrita como revista digital — hero compacto (eyebrow + título em 2 spans `nowrap`), carrossel fotomeio/foto2/foto3 mantido, seções "Escritores e escritoras" (grid com retratos dos 12 writers), "Textos do mês" (3 meses de `monthlyTexts.js`), split Eventos (fotos reais 1–4) + Sobre o coletivo (1º parágrafo real).
+- **Fonte única de verdade:** `src/data/coletivo.js` (texto histórico real 2017/Atibaia, 5 parágrafos + assinatura de Juliana Gobbe). SobrePage.js reescrito para consumir; SobrePage.css ganhou `.sobre-subtitulo`/`.sobre-assinatura`.
+- **Rodapé:** `Footer.js`/`Footer.css` (faixa vinho, dourado, logo/bannerkalunia.png, responsivo ≥900px).
+- **Acessibilidade:** skip link "Pular para o conteúdo principal" no App; `id="conteudo-principal"` no `<main>` das 6 páginas; trava de rolagem `body.lightbox-open`.
+- **Galeria de fotos:** FotosPage.js reescrita — grid responsivo (29 fotos reais, `loading="lazy"`, aspect-ratio 4/3) + lightbox acessível (`role="dialog"`, `aria-modal`, ESC, setas ←/→, focus trap, devolução de foco ao gatilho, legenda "Foto N de 29"). FotosPage.css reescrito.
+- **Cards de escritores:** `.writers-grid` 200px → 260px (desktop), 150px → 180px (mobile).
+- **Limpeza:** `src/components/fundofundo.png` duplicado removido; Header.css referencia `/fundofundo.png` (cópia pública).
+- **Tokens:** transições do FotosPage.css alinhadas à convenção `--dur-*`/`--ease-out` (não existia `--transition-base`).
+
+**Validação:** `npm run build` OK — JS 312,67 kB (gzip **101,64 kB**), CSS 25,39 kB (gzip 5,22 kB), 715 ms. Smoke test pendente no dev (abaixo). Sem ferramenta de screenshot — validação visual final cabe ao usuário.
+
+**Pendências:** etapa 8 (otimização de imagens) BLOQUEADA até validação visual do usuário; `placeholder.png` inexistente (TextosPage onError); `public/manifest.json` ainda "React App".
