@@ -49,3 +49,15 @@
 - JSX em `.js` mantido via plugin esbuild, evitando renomear ~20 arquivos na mesma etapa (reduz risco; renomeação pode ser decidida depois).
 
 **Próxima etapa:** Etapa 1 formal (baseline — já registrado em `BASELINE.md`), Etapas 4–5 (duplicados e desversionar `build/`), depois apresentar resultados ao usuário antes do redesign visual (etapa 6+).
+
+## 2026-12-06 — Etapas 4 e 5: duplicados e desversionamento de build/ ✅
+
+**Etapa 4 (commit `330dd69`):** removidos ~20 arquivos duplicados/não referenciados (~68 MB): `background.jpg`, `bannerfundokalunia.png` (27 MB), `bannerkalunia.png`, `foto2.jpg`, `foto3.jpg`, `fotomeio.jpg`, `writer1-3.jpg` (cópias em `src/` raiz, `src/components/` e `src/images/`), arquivo de lixo `"h origin mastergit push origin master"` e `public/Nova pasta/`. Re-verificado via grep que nada importa/URLa esses caminhos; o app usa as cópias de `public/` via `PUBLIC_URL`. Mantidos os referenciados: `src/images/background.jpg`, `src/components/fundofundo.png`, `src/logo.svg` (decisão adiada para a fase de redesign).
+
+**Etapa 5 (commit `acaa1ba`):** `git rm -r --cached build` — 409 MB de artefatos saem do controle de versão; `build/` e `dist/` no `.gitignore`. Histórico não reescrito (decisão da Fase 0).
+
+**Validação pós-remoção:** `npm run build` OK em 1,4 s; bundle idêntico (JS gzip 78,21 kB). Nota Windows: servidores dev/preview residualmente ativos travam o `dist/` durante o build (`taskkill //F //IM node.exe` resolve).
+
+**Status geral das etapas aprovadas:** 1 ✅ (baseline, `BASELINE.md`) · 2 ✅ (Vite) · 3 ⏳ (revisão final de deps: react-router 6.30 vs 7, alice-carousel, vite 5→7, npm audit 12 restantes) · 4 ✅ · 5 ✅ · 6–10 ⏳ (aguardam apresentação dos resultados e aprovação para o redesign visual).
+
+**Próxima etapa:** apresentar resultados ao usuário; então etapa 3 (revisão de dependências) e, após aprovação, etapa 6 (Design System).
