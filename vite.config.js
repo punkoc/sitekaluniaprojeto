@@ -19,13 +19,27 @@ function jsxInJs() {
 }
 
 // Migração CRA -> Vite.
-// `define` mantém o código-fonte inalterado: as 10 ocorrências de
-// process.env.PUBLIC_URL em src/ são resolvidas em build-time para "/".
+// Convenção CRA: `process.env.PUBLIC_URL` é resolvido em build-time para "/".
+// O `define` de config do Vite 8 (Rolldown/oxc) NÃO é aplicado aos módulos
+// fonte no modo dev (confirmado empiricamente: o código chega ao navegador
+// com `process.env.PUBLIC_URL` literal -> ReferenceError). Substituímos via
+// plugin de transform para garantir comportamento idêntico em dev e build.
+function craPublicUrl() {
+  return {
+    name: 'cra-public-url',
+    enforce: 'pre',
+    transform(code, id) {
+      const [file] = id.split('?');
+      if (file.includes('node_modules')) return null;
+      const needle = 'process.env.PUBLIC_URL';
+      if (!code.includes(needle)) return null;
+      return { code: code.split(needle).join(JSON.stringify('/')) };
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [jsxInJs(), react()],
-  define: {
-    'process.env.PUBLIC_URL': JSON.stringify('/'),
-  },
+  plugins: [craPublicUrl(), jsxInJs(), react()],
   server: {
     port: 3000,
     open: false,

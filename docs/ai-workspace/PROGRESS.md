@@ -119,3 +119,22 @@
 **Pendências conhecidas (não bloqueantes):** `monthlyTexts.js` mês 2 pula "26.png" — não alterado sem aprovação do usuário.
 
 **Próximas etapas:** 8 (otimização de imagens — atenção: 3 arquivos ~3 MB em `public/`), 9 (acessibilidade/SEO: lang pt-BR, metas duplicadas, theme-color, code splitting), 10 (testes automatizados).
+## 2026-12-06 — CORREÇÃO: regressão de imagens no dev (após Etapa 7) ✅
+
+**Sintoma reportado pelo usuário:** no navegador (dev server, porta 3000), logo do cabeçalho, fotos do carrossel da Home e retratos dos escritores não carregavam; fundos CSS (`url()`) funcionavam normalmente.
+
+**Causa raiz (confirmada empiricamente):** o `define` de config do Vite 8.4.1 (Rolldown/oxc) **não é aplicado aos módulos fonte no modo dev**. Verificado via `curl http://localhost:3000/src/App.js`: o código servido continha `process.env.PUBLIC_URL` **literal** (3 ocorrências). No navegador, `process` não existe → os `src` das imagens quebravam. Os fundos não quebravam porque `url()` em CSS é resolvido pelo bundler, não pelo `define`. O **build de produção não era afetado** (o `define` funciona no build — verificado: `dist/assets/*.js` sem ocorrências de `process.env.PUBLIC_URL`).
+
+**Verificações do checklist do usuário (todas concluídas):**
+1. Resolução de `process.env.PUBLIC_URL` no Vite: confirmada a falha apenas no modo dev (acima).
+2. Caminhos em `public/`, `writers.json`, `monthlyTexts.js`: todas as referências existem em disco — `writer1..11.jpg`, `maislindaquegiselle.jpg`, `eventos/1..29.jpg`, `textos/{1,2,3}_mes/`, `fotos/foto1..N`. Caminhos absolutos (`/images/...`) consistentes.
+3. Remoções da limpeza de duplicados (commit `330dd69`): `git diff 06590f1 HEAD -- public/` mostra apenas 3 remoções legítimas — `Nova pasta/favicon.ico`, `Nova pasta/faviconn.ico.png` (lixo duplicado) e `public/index.html` (movido para a raiz, exigência do Vite). **Nenhuma imagem removida indevidamente.**
+4. Comparação com base `06590f1`: concluída (item anterior) — nada a restaurar.
+5. Maiúsculas/minúsculas e absolutos vs relativos: sem divergências — todas as referências batem com os nomes em disco.
+6. Validação de carregamento REAL (não só status de rota): em dev (3000) e em produção (`vite preview` 4173), 11+ URLs de imagem retornaram **200 com content-type `image/*` e tamanho > 0** (ex.: `/images/writer4.jpg` 190.695 B, `/images/eventos/29.jpg` 37.141 B, `/images/textos/2_mes/capa.png` 2.159.015 B).
+
+**Solução implementada:** `vite.config.js` — novo plugin `craPublicUrl()` (enforce: 'pre') que substitui `process.env.PUBLIC_URL` por `"/"` em tempo de transform, garantindo comportamento idêntico em dev e build; o `define` de config foi removido (fonte única de verdade). Código-fonte das páginas NÃO foi alterado (convenção CRA preservada).
+
+**Observação pré-existente (não é regressão):** `TextosPage.js` usa fallback `onError` → `/placeholder.png`, que **nunca existiu** no repositório (nem em `06590f1`). Na era CRA, esse 404 já era mascarado pelo fallback do dev server. Registrado para tratamento na Etapa 9.
+
+**Validação pós-correção:** dev serve `bannerkalunia.png`, `fotomeio/foto2/foto3`, retratos, eventos, textos e fotos com content-type/bytes corretos; `npm run build` OK (JS 305,71 kB / gzip 100,34 kB); preview de produção serve as mesmas imagens.
