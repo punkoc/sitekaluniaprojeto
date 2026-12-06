@@ -196,3 +196,39 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 
 **Validação:** `npm run build` OK — JS 313,95 kB (gzip 101,85 kB), CSS 26,24 kB (gzip 5,37 kB), 617 ms. **Limitação:** sem ferramenta de screenshot/headless browser nesta sessão; contadores, lightbox de leitura e quebras de texto em 320–2560px exigem validação humana.
 
+
+## 2026-12-06 — LAYOUT HORIZONTAL AMPLO (pedido do usuário) ✅
+
+**Escopo:** aproveitamento horizontal em monitores grandes (1080p/1440p/4K), hero da Home em duas colunas, centralização de larguras nos tokens.
+
+**Implementado:**
+- `tokens.css`: `--container-max: min(90vw, 100rem)` (teto 1600px, ~90% da largura); `--container-wide: min(92vw, 106rem)` (cabeçalho/navegação, teto 1696px); `--container-reading: 66ch` preservado para textos longos/bios (conforto de leitura).
+- `App.js`/`App.css`: hero da Home reestruturado como grid — coluna única no mobile; em ≥1024px composição de duas colunas (apresentação textual à esquerda, carrossel fotográfico à direita). Seção standalone `home-carousel` removida (CSS morto eliminado). Textos do hero alinhados à esquerda em desktop, centralizados no mobile.
+- Consumers dos tokens (base.css `.container`/`.container-wide`, Footer.css, Menu.css, Header.css, TextosPage.css) herdam automaticamente; grids auto-fill de escritores/fotos/eventos passam a aproveitar a largura maior sem mudança de código.
+
+**Validação:** `npm run build` OK — JS 313,97 kB (gzip 101,85 kB), CSS 26,49 kB (gzip 5,42 kB), 567 ms. Commit `1d63889`. **Limitação:** sem ferramenta de screenshot — validação visual do layout amplo (320–2560px) cabe ao usuário.
+
+## 2026-12-06 — ETAPA 8: OTIMIZAÇÃO DE IMAGENS ✅
+
+**Inventário inicial:** `public/` = **405,2 MB** em imagens. Duplicatas confirmadas por md5: `public/images/1–45.png` (raiz) == `images/textos/2_mes/N.png`; `public/writer1-3.jpg` == `images/writerN.jpg`; `background.jpg` triplicado.
+
+**Ações:**
+1. **Remoção de duplicatas não referenciadas** (md5 + grep em `src/`): `public/images/1–45.png` + `46–57.jpg` (104,3 MB), `public/writer1-3.jpg` (raiz), `public/images/Nova pasta/` (2,1 MB), `images/textos/2_mes/46–57.jpg` duplicadas (14,1 MB). ~120,7 MB. Recuperável do histórico Git se necessário.
+2. **Eventos:** 29 JPGs 8160×4592 → 1920px q80 progressive/mozjpeg, mesmos nomes. **142,5 MB → 5,0 MB (−96,5%)**.
+3. **JPGs raiz** (`fotomeio/2/3`, `background` — carrossel Home/LCP): 1920px q85. **9 MB → 1 MB (−89,3%)**.
+4. **Textos literários 1_mes/2_mes:** PNGs → **WebP q95** (q95 = quase sem perdas; restrição do usuário: não comprimir agressivamente textos). Mesmos nomes base. **109,7 MB → 23,2 MB**. Referências em `monthlyTexts.js` atualizadas `.png`→`.webp`.
+5. **3_mes:** 21 JPGs re-encode q80 progressive: **15,4 MB → 3,2 MB**.
+6. **fundofundo.png:** palette 128 cores, dither 0: **994 KB → 301 KB**.
+7. **Preservados de propósito** (conteúdo único, não referenciado — aguardam decisão humana): `images/evento.jpg` (505 KB), `images/maria-cassavia.jpg` (126 KB). Já adequados, sem alteração: `images/fotos/` (4,9 MB), `writer1-11.jpg`, `bannerkalunia.png`, logos, `maislindaquegiselle.jpg`.
+
+**Resultado total: `public/` 405,2 MB → 39,8 MB (−365,4 MB, −90,2%).**
+
+**Validação (evidência real, não só HTTP 200):**
+- **Build de produção:** 161 referências de imagem servidas com fallback SPA; todas 200 + Content-Type correto + **decodificação efetiva via sharp** — 0 falhas.
+- **Dev server (Vite):** webp de textos, eventos, fotomeio, fundofundo, writer1 — todos 200, Content-Type correto, decodificados.
+- `npm run build` OK: JS 314,03 kB (gzip 101,86), CSS 26,49 kB (gzip 5,42), 463 ms.
+- Grep final: nenhuma referência órfã em `src/`.
+
+**Justificativa técnica da devDep `sharp`:** otimização de imagens em lote (resize/WebP/JPEG/palette), usada apenas em scripts auxiliares locais (`.tmp-ai/`, fora do versionamento); não entra no bundle.
+
+**Ponto para validação humana:** conferir visualmente os textos literários (WebP q95) e as fotos de eventos redimensionadas — legibilidade e qualidade perceptível.
