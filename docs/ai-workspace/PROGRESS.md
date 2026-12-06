@@ -232,3 +232,23 @@ A primeira correção substituía `process.env.PUBLIC_URL` por `"/"`, gerando UR
 **Justificativa técnica da devDep `sharp`:** otimização de imagens em lote (resize/WebP/JPEG/palette), usada apenas em scripts auxiliares locais (`.tmp-ai/`, fora do versionamento); não entra no bundle.
 
 **Ponto para validação humana:** conferir visualmente os textos literários (WebP q95) e as fotos de eventos redimensionadas — legibilidade e qualidade perceptível.
+
+## 2026-12-06 — ETAPA 9: SEO / ACESSIBILIDADE / PERFORMANCE ✅
+
+**Commits:** `4121e61` (fix mensal png→webp pendente da Etapa 8) e `727fa91` (Etapa 9).
+
+**Implementado:**
+1. **Metadados por rota:** novo hook `src/hooks/usePageMeta.js` (title, description, canonical via `window.location.origin`, Open Graph, Twitter Card) integrado na Home (`App.js`) e nas 5 páginas lazy.
+2. **`index.html` reescrito:** `lang="pt-BR"`, metadados duplicados removidos, OG/Twitter defaults, JSON-LD `Organization` (apenas dados reais do coletivo), `theme-color #5a1e2b`, Google Fonts, GA `G-8118SF6B32` preservado.
+3. **Code splitting:** 5 páginas internas com `React.lazy` + `Suspense`; Home mantida eager (LCP). Bundles iniciais: index.js 306,87 kB (gzip 100,54) + chunks de página de 0,88–3,04 kB; CSS index 15,94 kB (gzip 3,90).
+4. **Sitemap:** plugin `emitSitemap()` em `vite.config.js` gera `dist/sitemap.xml` (6 rotas) em build **somente quando `SITE_URL` ou `URL` estiver definida** (Netlify define `URL` automaticamente). Sem URL → aviso e skip. **Decisão: nunca inventar domínio.**
+5. **`public/manifest.json`:** identidade real do coletivo (removido "React App"/CRA). **`public/robots.txt`:** comentário sobre Sitemap documentado. **`netlify.toml`:** cache `/assets/*` immutable 1 ano; `/images/*` 1 dia.
+6. **Acessibilidade verificada:** `prefers-reduced-motion` (base.css), `:focus-visible`, `.skip-link` já existiam; as 12 `<img>` do código têm `alt` (verificado por parser).
+
+**Descoberta (não é regressão):** `monthlyTexts.js` referencia `3_mes/1.jpg`, que **nunca existiu no repositório** — confirmado idêntico no commit base `06590f1`. Comportamento igual ao site original; não criado/inventado arquivo. **Ponto para decisão humana:** remover a referência ou fornecar a imagem.
+
+**Auditoria de referências pós-Etapa 8:** as 83 refs de `monthlyTexts.js` (exceto a pré-existente acima), as 12 imagens de `writers.json` e `background.jpg` resolvem para arquivos existentes.
+
+**Validação:** `npm run build` OK (402 ms); com `SITE_URL` de teste o sitemap gerou 6 rotas corretamente (artefato de teste removido). `dist/_redirects` intacto (`/* /index.html 200`). `npm audit`: 0 vulnerabilidades.
+
+**Limitação:** sem Lighthouse/headless browser nesta sessão — métricas reais de LCP/CLS/TBT e scores exigem medição humana (sugestão: `npx lighthouse` ou Chrome DevTools no build de produção servido localmente).
