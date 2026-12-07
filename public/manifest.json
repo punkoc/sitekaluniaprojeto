@@ -1,6 +1,8 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Kalúnia",
+  "name": "Coletivo Literário Kalúnia",
+  "description": "Site do Coletivo Literário Kalúnia: literatura, cultura e eventos em Atibaia e região.",
+  "lang": "pt-BR",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +22,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#5a1e2b",
+  "background_color": "#f5eee1"
 }

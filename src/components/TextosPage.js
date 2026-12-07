@@ -1,66 +1,99 @@
-import React, { useState, useEffect } from "react";
-import AliceCarousel from "react-alice-carousel";
-import "react-alice-carousel/lib/alice-carousel.css";
+import React, { useState, useEffect, useRef } from "react";
+import Carousel from "./Carousel";
 import "./TextosPage.css";
 import { monthlyTexts } from "../data/monthlyTexts";
+import usePageMeta from "../hooks/usePageMeta";
 
+/**
+ * Textos do Mês: seletor de meses + carrossel de páginas escaneadas.
+ *
+ * As imagens dos textos literários podem ser ampliadas em um lightbox
+ * de leitura (clique/Enter na imagem). Acessibilidade do lightbox:
+ * role="dialog", aria-modal, Escape fecha, foco vai para o botão de
+ * fechar e é devolvido à imagem de origem, rolagem da página travada.
+ */
 const TextosPage = () => {
+  usePageMeta(
+    "Textos do Mês · Coletivo Literário Kalúnia",
+    "Textos literários publicados mensalmente pelo Coletivo Literário Kalúnia."
+  );
   const [selectedMonth, setSelectedMonth] = useState(monthlyTexts[0] || null);
   const [images, setImages] = useState([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [zoomedImage, setZoomedImage] = useState(null);
+  const lastFocusedRef = useRef(null);
+  const zoomCloseRef = useRef(null);
 
   useEffect(() => {
     if (selectedMonth) {
       const items = selectedMonth.images.map((filename, index) => (
         <div key={filename} className="carousel-item">
-          <img
-            src={`${process.env.PUBLIC_URL}/images/textos/${selectedMonth.folder}/${filename}`}
-            alt={`Texto ${filename.split('.')[0]}`}
-            className="carousel-image"
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = `${process.env.PUBLIC_URL}/placeholder.png`;
+          <button
+            type="button"
+            className="image-zoom-button"
+            aria-label={`Ampliar página ${index + 1} de ${selectedMonth.images.length} do texto ${selectedMonth.name}`}
+            onClick={(event) => {
+              lastFocusedRef.current = event.currentTarget;
+              setZoomedImage(filename);
             }}
-          />
-          <div className="image-counter">
-            {index + 1} / {selectedMonth.images.length}
+          >
+            <img
+              src={`${process.env.PUBLIC_URL}/images/textos/${selectedMonth.folder}/${filename}`}
+              alt={`Página ${index + 1} do texto “${selectedMonth.name}” — clique para ampliar`}
+              className="carousel-image"
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          </button>
+          <div className="image-counter" aria-hidden="true">
+            {index + 1} de {selectedMonth.images.length}
           </div>
         </div>
       ));
-      
+
       setImages(items);
     }
   }, [selectedMonth]);
 
-  const handleDragStart = (e) => e.preventDefault();
+  // Lightbox de leitura: Escape fecha, foco preso no diálogo e
+  // rolagem da página travada enquanto estiver aberto.
+  useEffect(() => {
+    if (!zoomedImage) return;
+    zoomCloseRef.current?.focus();
+    document.body.classList.add("lightbox-open");
 
-  const responsive = {
-    0: { items: 1 },
-    768: { items: 1 },
-    1024: { items: 1 },
-  };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setZoomedImage(null);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.classList.remove("lightbox-open");
+    };
+  }, [zoomedImage]);
 
-  const renderPrevButton = ({ isDisabled }) => {
-    return <span className={`custom-arrow prev ${isDisabled ? 'disabled' : ''}`}>❮</span>;
-  };
-
-  const renderNextButton = ({ isDisabled }) => {
-    return <span className={`custom-arrow next ${isDisabled ? 'disabled' : ''}`}>❯</span>;
+  const closeZoom = () => {
+    setZoomedImage(null);
+    if (lastFocusedRef.current) lastFocusedRef.current.focus();
   };
 
   return (
-    <div className="textos-container">
-      <h2>Textos do Mês</h2>
-      
-      <div className="month-selector">
-        {monthlyTexts.map(month => (
+    <main id="conteudo-principal" className="textos-container">
+      <header className="page-header">
+        <p className="eyebrow">Coletivo Literário Kalúnia</p>
+        <h1 className="page-title">Textos do Mês</h1>
+      </header>
+
+      <div className="month-selector" role="group" aria-label="Selecionar mês">
+        {monthlyTexts.map((month) => (
           <button
             key={month.id}
-            className={`month-button ${selectedMonth?.id === month.id ? 'active' : ''}`}
+            className={`month-button ${selectedMonth?.id === month.id ? "active" : ""}`}
+            aria-pressed={selectedMonth?.id === month.id}
             onClick={() => {
               if (selectedMonth?.id !== month.id) {
                 setSelectedMonth(month);
-                setCurrentIndex(0);
               }
             }}
           >
@@ -73,27 +106,40 @@ const TextosPage = () => {
         <div className="carousel-container">
           <h3>{selectedMonth.name}</h3>
           {images.length > 0 ? (
-            <AliceCarousel
-              items={images}
-              activeIndex={currentIndex}
-              onSlideChanged={(e) => setCurrentIndex(e.item)}
-              infinite
-              controlsStrategy="alternate"
-              autoPlay={false}
-              mouseTracking
-              disableDotsControls={false}
-              disableButtonsControls={false}
-              renderPrevButton={renderPrevButton}
-              renderNextButton={renderNextButton}
-              responsive={responsive}
-              onDragStart={handleDragStart}
-            />
+            // key força reinicialização do carrossel ao trocar de mês
+            <Carousel key={selectedMonth.id} items={images} />
           ) : (
             <p className="no-images">Nenhuma imagem encontrada para este mês.</p>
           )}
         </div>
       )}
-    </div>
+
+      {zoomedImage && selectedMonth && (
+        <div className="modal-overlay" onClick={closeZoom}>
+          <div
+            className="text-zoom-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Texto ampliado — ${selectedMonth.name}`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              ref={zoomCloseRef}
+              className="modal-close"
+              onClick={closeZoom}
+              aria-label="Fechar texto ampliado"
+            >
+              ✕
+            </button>
+            <img
+              src={`${process.env.PUBLIC_URL}/images/textos/${selectedMonth.folder}/${zoomedImage}`}
+              alt={`Página ampliada do texto “${selectedMonth.name}”`}
+              className="text-zoom-image"
+            />
+          </div>
+        </div>
+      )}
+    </main>
   );
 };
 

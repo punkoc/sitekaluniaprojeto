@@ -1,145 +1,183 @@
+/* WritersPage — grade editorial de retratos + modal de biografia. */
+
 .writers-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: #622b2b;
-  padding: 30px 15px;
-  width: 100%;
+  padding-block: var(--space-8) var(--space-9);
 }
 
-.writers-title-box {
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 12px;
-  padding: 20px 30px;
-  text-align: center;
-  margin-bottom: 30px;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-  max-width: 90%;
-  font-family: 'Nanum Pen Script', cursive !important;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* sombra no texto */
-}
-
+/* ------------------------------------------------------------------
+   Grade de escritores/as
+   ------------------------------------------------------------------ */
 .writers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 20px;
-  width: 100%;
-  max-width: 1100px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-6) var(--space-5);
+  margin-top: var(--space-7);
 }
 
 .writer-card {
   cursor: pointer;
-  background-color: rgba(255, 255, 255, 0.85);
-  border-radius: 8px;
-  padding: 10px;
-  transition: transform 0.2s;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
   text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
-.writer-card:hover {
-  transform: scale(1.03);
+.writer-card:hover,
+.writer-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.writer-card:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
 }
 
 .writer-image {
   width: 100%;
-  height: auto;
-  border-radius: 8px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
 }
 
 .writer-name {
-  font-weight: bold;
-  margin-top: 10px;
-  color: #000;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-wine);
+  margin: var(--space-4) 0 0;
+  text-align: center;
 }
 
-/* Modal */
+/* ------------------------------------------------------------------
+   Modal de biografia
+   ------------------------------------------------------------------ */
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6);
+  inset: 0;
+  background: rgba(42, 14, 22, 0.72);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 999;
+  padding: var(--space-4);
+  z-index: var(--modal-z);
 }
 
 .modal-content {
-  background-color: rgba(255, 255, 255, 0.95);
-  padding: 20px;
-  border-radius: 12px;
-  max-width: 700px;
+  position: relative;
+  /* Superfície creme opaca: o fundo não depende de conteúdo por trás.
+     Regressão corrigida: o token --color-surface estava indefinido. */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-gold-soft);
+  border-top: 3px solid var(--color-gold);
+  padding: var(--space-6);
+  padding-top: var(--space-7);
+  border-radius: var(--radius-lg);
+  max-width: 860px;
+  width: 100%;
   max-height: 90vh;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  box-shadow: var(--shadow-lg), var(--shadow-wine);
+}
+
+/* Botão de fechar no canto superior direito */
+.modal-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: var(--text-md);
+  line-height: 1;
+  color: var(--color-on-wine);
+  background-color: var(--color-wine);
+  border: 1px solid var(--color-gold-soft);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.modal-close:hover,
+.modal-close:focus-visible {
+  background-color: var(--color-wine-deep);
+}
+
+/* Nome do escritor em destaque */
+.modal-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-wine);
+  line-height: var(--leading-snug);
+  margin: 0 0 var(--space-4);
+  padding-right: var(--space-6);
+  text-align: center;
+}
+
+/* Desktop: retrato à esquerda + biografia à direita */
+.modal-body {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr;
+  gap: var(--space-6);
+  align-items: start;
 }
 
 .modal-image {
-  max-width: 220px;
   width: 100%;
-  border-radius: 10px;
-  margin-bottom: 15px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-hairline);
 }
 
 .modal-bio {
-  font-size: 18px;
-  color: #000;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-loose);
+  color: var(--color-ink);
   text-align: justify;
   overflow-y: auto;
-  max-height: 60vh;
-  padding: 0 10px;
-  margin-top: 10px;
+  max-height: calc(90vh - 12rem);
+  padding-right: var(--space-2);
 }
 
-.close-button {
-  margin-top: 20px;
-  background-color: #622b2b;
-  color: white;
-  padding: 8px 20px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
+/* Mobile: layout vertical */
 @media screen and (max-width: 600px) {
+  .writers-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+
   .modal-content {
-    padding: 10px;
-    max-width: 95%;
-    max-height: 90%;
-    border-radius: 8px;
+    padding: var(--space-4);
+    padding-top: var(--space-6);
+  }
+
+  .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .modal-image {
-    max-width: 150px;
-    margin-bottom: 10px;
+    max-width: 180px;
+    align-self: center;
   }
 
   .modal-bio {
-    font-size: 15px;
-    padding: 0 5px;
-    text-align: justify;
+    font-size: var(--text-base);
     max-height: 55vh;
-    overflow-y: auto;
+    text-align: left;
   }
 
-  .close-button {
-    margin-top: 15px;
-    font-size: 14px;
-    padding: 6px 16px;
+  .modal-name {
+    font-size: var(--text-md);
   }
 }
-
-.titulo-pag {
-  font-family: 'Nanum Pen Script', cursive !important;
-  font-weight: 400 !important;
-  font-size: 2.5em;
-  color: rgb(255, 255, 255);
-  text-align: center;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* sombra no texto */
-}
-

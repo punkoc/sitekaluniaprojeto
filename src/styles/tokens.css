@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Design System — Coletivo Literário Kalúnia
+   Tokens centralizados: cores, tipografia, espaçamentos, sombras, bordas,
+   transições e breakpoints.
+
+   Diretriz visual (docs/design-references): revista literária digital
+   contemporânea — paleta creme/vinho/bordô com acentos dourados,
+   tipografia editorial sofisticada, espaçamentos generosos.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     Cores — identidade Kalúnia
+     ------------------------------------------------------------------ */
+  /* Fundo principal: creme/papel envelhecido */
+  --color-cream: #f5eee1;
+  --color-cream-dark: #ebe0cc;
+  --color-paper: #fcf8ef;
+
+  /* Primária: vinho */
+  --color-wine: #5a1e2b;
+  --color-wine-deep: #42141f;
+
+  /* Secundária: bordô */
+  --color-bordeaux: #7c2d3e;
+  --color-bordeaux-soft: #944053;
+
+  /* Acento: dourado */
+  --color-gold: #b08a3e;
+  --color-gold-ink: #7d612c;      /* dourado para TEXTO sobre fundos claros (AA: 5.03:1) */
+  --color-gold-light: #d3b26a;
+  --color-gold-soft: rgba(176, 138, 62, 0.35);
+
+  /* Texto */
+  --color-ink: #2e2124;            /* texto principal sobre creme */
+  --color-ink-soft: #6b585c;       /* texto secundário sobre creme */
+  --color-on-wine: #f3e8d7;        /* texto principal sobre vinho */
+  --color-on-wine-soft: #d8c3a9;   /* texto secundário sobre vinho */
+
+  /* Superfície de cartões, painéis e conteúdo (papel claro, opaco) */
+  --color-surface: #fcf8ef;
+
+  /* ------------------------------------------------------------------
+     Fundos de seção (faixas full-bleed da Home) — ritmo visual editorial.
+     Centralizado aqui para que a composição das bandas seja controlada
+     exclusivamente pelos tokens do Design System.
+     ------------------------------------------------------------------ */
+  --bg-section-hero: transparent;            /* creme base + textura de papel */
+  --bg-section-writers: var(--color-cream-dark);
+  --bg-section-wine: var(--color-wine);
+  --bg-section-light: var(--color-paper);
+  --bg-section-wine-deep: var(--color-wine-deep);
+
+  /* Estados/funcionais */
+  --color-focus: #b08a3e;
+  --color-overlay: rgba(35, 12, 18, 0.72);
+  --color-hairline: rgba(176, 138, 62, 0.45); /* filete dourado */
+
+  /* ------------------------------------------------------------------
+     Tipografia
+     ------------------------------------------------------------------ */
+  --font-display: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --font-body: 'Merriweather', Georgia, serif;
+  --font-script: 'Caveat', 'Segoe Script', cursive;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Escala fluida de tamanhos de texto */
+  --text-xs: 0.75rem;
+  --text-sm: 0.9375rem; /* 15px: menus/textos secundários legíveis para público idoso */
+  --text-base: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem); /* 17–19px */
+  --text-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.625rem);
+  --text-xl: clamp(1.625rem, 1.3rem + 1.6vw, 2.375rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+  --text-3xl: clamp(2.25rem, 1.5rem + 4vw, 4.5rem);
+
+  /* Alturas de linha */
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.75;
+  --leading-loose: 1.9;
+
+  /* Espaçamento entre letras */
+  --tracking-wide: 0.18em;
+  --tracking-wider: 0.32em;
+
+  /* ------------------------------------------------------------------
+     Espaçamento (escala 4px)
+     ------------------------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 3rem;
+  --space-9: 4.5rem;
+
+  /* ------------------------------------------------------------------
+     Sombras
+     ------------------------------------------------------------------ */
+  --shadow-sm: 0 1px 3px rgba(46, 22, 28, 0.08);
+  --shadow-md: 0 4px 14px rgba(46, 22, 28, 0.12);
+  --shadow-lg: 0 12px 32px rgba(46, 22, 28, 0.18);
+  --shadow-wine: 0 8px 24px rgba(66, 20, 31, 0.35);
+
+  /* ------------------------------------------------------------------
+     Bordas / raio
+     ------------------------------------------------------------------ */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border-hairline: 1px solid var(--color-hairline);
+  --border-thick: 3px solid var(--color-wine);
+
+  /* ------------------------------------------------------------------
+     Transições
+     ------------------------------------------------------------------ */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ------------------------------------------------------------------
+     Layout — containers fluidos (aproveitam ~90% da largura disponível,
+     com teto entre 1440px e 1600px para seções principais)
+     ------------------------------------------------------------------ */
+  --container-max: min(90vw, 100rem);   /* seções principais: até 1600px */
+  --container-wide: min(92vw, 106rem);  /* cabeçalho/navegação: até 1696px */
+  --container-reading: 66ch;              /* textos longos/bios: conforto de leitura */
+  --texture-opacity: 0.04;
+  --header-z: 40;
+  --nav-z: 50;
+  --modal-z: 100;
+}
+
+/* ------------------------------------------------------------------
+   Breakpoints (referência — media queries usam valores literais):
+   sm:  640px   · mobile grande
+   md:  768px   · tablet
+   lg:  1024px  · desktop
+   xl:  1280px  · desktop largo
+   ------------------------------------------------------------------ */

@@ -1,0 +1,26 @@
+# CI: instala dependências, roda testes e build de produção.
+# Observação: este arquivo só é versionado localmente — o push é decisão do usuário.
+name: CI
+
+on:
+  push:
+    branches: [refactor-local-ai, master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Testes (Vitest)
+        run: npm test
+      - name: Build de produção
+        run: npm run build
+      - name: Auditoria de dependências
+        run: npm audit --omit=dev --audit-level=high

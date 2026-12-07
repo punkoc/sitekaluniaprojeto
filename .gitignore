@@ -1,6 +1,18 @@
-
 *.log
 
 node_modules/
+dist/
+build/
+
 # Local Netlify folder
 .netlify
+
+# Vite cache
+.vite/
+
+# Artefatos temporários da sessão de IA (saídas de teste etc.)
+.tmp-ai/
+
+# Playwright
+playwright-report/
+test-results/

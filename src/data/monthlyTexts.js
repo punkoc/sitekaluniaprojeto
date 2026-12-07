@@ -4,10 +4,10 @@ export const monthlyTexts = [
     name: "Primeiro Mês",
     folder: "1_mes",
     images: [
-      "1.png", "2.png", "3.png", "4.png", "5.png",
-      "6.png", "7.png", "8.png", "9.png", "10.png",
-      "11.png", "12.png", "13.png", "14.png", "15.png",
-      "16.png"
+      "1.webp", "2.webp", "3.webp", "4.webp", "5.webp",
+      "6.webp", "7.webp", "8.webp", "9.webp", "10.webp",
+      "11.webp", "12.webp", "13.webp", "14.webp", "15.webp",
+      "16.webp"
     ]
   },
   {
@@ -15,16 +15,16 @@ export const monthlyTexts = [
     name: "Segundo Mês",
     folder: "2_mes",
     images: [
-      "capa.png",
-      "1.png", "2.png", "3.png", "4.png", "5.png",
-      "6.png", "7.png", "8.png", "9.png", "10.png",
-      "11.png", "12.png", "13.png", "14.png", "15.png",
-      "16.png", "17.png", "18.png", "19.png", "20.png",
-      "21.png", "22.png", "23.png", "24.png", "25.png",
-      "27.png", "28.png", "29.png", "30.png", "31.png",
-      "32.png", "33.png", "34.png", "35.png", "36.png",
-      "37.png", "38.png", "39.png", "40.png", "41.png",
-      "42.png", "43.png", "44.png", "45.png"
+      "capa.webp",
+      "1.webp", "2.webp", "3.webp", "4.webp", "5.webp",
+      "6.webp", "7.webp", "8.webp", "9.webp", "10.webp",
+      "11.webp", "12.webp", "13.webp", "14.webp", "15.webp",
+      "16.webp", "17.webp", "18.webp", "19.webp", "20.webp",
+      "21.webp", "22.webp", "23.webp", "24.webp", "25.webp",
+      "27.webp", "28.webp", "29.webp", "30.webp", "31.webp",
+      "32.webp", "33.webp", "34.webp", "35.webp", "36.webp",
+      "37.webp", "38.webp", "39.webp", "40.webp", "41.webp",
+      "42.webp", "43.webp", "44.webp", "45.webp"
     ]
   },
   {

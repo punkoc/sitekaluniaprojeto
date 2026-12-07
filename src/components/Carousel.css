@@ -1,0 +1,72 @@
+/* Carrossel compartilhado (Embla). Layout base: 1 slide visível por vez. */
+
+.kalunia-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.kalunia-viewport {
+  overflow: hidden;
+  flex: 1;
+  touch-action: pan-y pinch-zoom;
+}
+
+.kalunia-container {
+  display: flex;
+}
+
+/* Cada item clonado recebe .kalunia-slide; as classes originais
+   (carousel-image, foto-item, etc.) são preservadas. */
+.kalunia-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.kalunia-arrow {
+  flex: 0 0 auto;
+  background: var(--color-wine);
+  color: var(--color-on-wine);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+  transition: background var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.kalunia-arrow:hover,
+.kalunia-arrow:focus-visible {
+  background: var(--color-bordeaux);
+}
+
+.kalunia-arrow:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Contador de posição ("N de M"). Substitui os dots, que ficavam
+   excessivos em carrosséis longos (ex.: 29 fotos de eventos).
+   Posicionado abaixo da fotografia, centralizado, para consistência
+   visual em todos os carrosséis. */
+.kalunia-counter {
+  flex: 0 0 100%;
+  order: 3;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}

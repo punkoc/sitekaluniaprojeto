@@ -1,15 +1,27 @@
+/* EventosPage — galeria de fotos dos eventos. */
+
+.eventos-container {
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.eventos-container strong {
+  color: var(--color-wine);
+}
+
 .carousel-item-evento {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 15px;
+  padding: var(--space-4);
+  margin: 0;
 }
 
 .foto-evento {
   max-height: 500px;
   max-width: 90%;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   object-fit: contain;
+  box-shadow: var(--shadow-sm);
 }
 
 /* Ajuste específico para fotos horizontais e verticais */
@@ -21,12 +33,4 @@
 .foto-evento.horizontal {
   max-width: 100%;
   height: auto;
-}
-
-.eventos-container strong {
-  color: black;
-}
-
-.eventos-container{
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* sombra no texto */
 }

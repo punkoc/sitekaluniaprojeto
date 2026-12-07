@@ -1,11 +1,15 @@
 import React, { useState, } from "react";
-import AliceCarousel from "react-alice-carousel";
-import "react-alice-carousel/lib/alice-carousel.css";
+import Carousel from "./Carousel";
 import "./EventosPage.css";
+import usePageMeta from "../hooks/usePageMeta";
 
 const totalFotos = 29; // Quantidade de fotos numeradas (1.jpg, 2.jpg, ...)
 
 const EventosPage = () => {
+  usePageMeta(
+    "Eventos · Coletivo Literário Kalúnia",
+    "Registros fotográficos dos eventos do Coletivo Literário Kalúnia."
+  );
   const [classes, setClasses] = useState({});
 
   const handleImageLoad = (index, e) => {
@@ -18,32 +22,32 @@ const EventosPage = () => {
   };
 
   const items = Array.from({ length: totalFotos }, (_, i) => (
-    <div className="carousel-item-evento" key={i}>
+    <figure className="carousel-item-evento" key={i}>
       <img
         src={`${process.env.PUBLIC_URL}/images/eventos/${i + 1}.jpg`}
-        alt={`Evento ${i + 1}`}
+        alt={`Registro do evento ${i + 1}`}
         className={`foto-evento ${classes[i] || ""}`}
         onLoad={(e) => handleImageLoad(i, e)}
+        loading="lazy"
       />
-    </div>
+    </figure>
   ));
 
   return (
-    <div className="eventos-container">
-      <h2>Eventos do Coletivo</h2>
-      <p>
-        Lançamento do livro "Salada Literária" do escritor <strong>Georges Elia Zaki.</strong>{" "}
-        <span className="highlight"></span>
-      </p>
+    <main id="conteudo-principal" className="eventos-container">
+      <header className="page-header">
+        <p className="eyebrow">Coletivo Literário Kalúnia</p>
+        <h1 className="page-title">Eventos do Coletivo</h1>
+        <p className="page-intro">
+          Lançamento do livro "Salada Literária" do escritor <strong>Georges Elia Zaki.</strong>{" "}
+          <span className="highlight"></span>
+        </p>
+      </header>
 
-      <AliceCarousel
-        items={items}
-        infinite
-        mouseTracking
-        disableDotsControls={false}
-        disableButtonsControls={false}
-      />
-    </div>
+      <section aria-label="Fotos dos eventos">
+        <Carousel items={items} />
+      </section>
+    </main>
   );
 };
 

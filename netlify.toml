@@ -1,0 +1,21 @@
+# Configuração de build do Netlify (versionada).
+# Mantém o deploy funcionando após a migração CRA -> Vite:
+# o Vite emite o bundle em `dist/` (antes era `build/` no CRA).
+# As rotas SPA continuam sendo resolvidas por public/_redirects
+# (copiado para dist/ pelo Vite).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Cache: bundles do Vite têm hash no nome -> imutáveis com segurança.
+# Imagens em /images e / não são hasheadas -> cache curto (1 dia);
+# cada deploy no Netlify invalida caches por conta própria.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
